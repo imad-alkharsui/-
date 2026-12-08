@@ -116,6 +116,8 @@ add(whoosh(.7), B['sea'] - .35, 1.0, .4)
 add(whoosh(.6), B['oman'] - .3, .9, -.4); add(impact(.7), B['pin'] + .1)
 add(whoosh(.5), B['yard'] - .25, .7, .3)
 add(riser(1.0), B['close'] - 1.0, .7)
+for k_ in ('cut2','team','team2','team3','calc','yard2'):
+    if k_ in B: add(whoosh(.45, True), B[k_] - .2, .75, .3); add(impact(.45), B[k_], .6)
 add(impact(1.1), B['close'] + .35)
 add(pad(CH[A1], DUR - B['close'], 1200), B['close'], .9)                     # outro chord
 for j in range(4): add(kick(.8), B['close'] + .35 + j * BEAT * 2)

@@ -82,6 +82,11 @@ svg{overflow:visible}
 #frame video{width:100%;height:100%;object-fit:cover}
 #framePh{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font-size:52px;font-weight:800;color:rgba(255,255,255,.75);
   background:repeating-linear-gradient(-45deg,rgba(255,255,255,.06) 0 30px,transparent 30px 60px),#15171b}
+/* footage layer */
+#foot{position:absolute;inset:0;overflow:hidden}
+.fv{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover;opacity:0;will-change:transform,filter}
+#fshade{position:absolute;inset:0;opacity:0;background:linear-gradient(rgba(0,0,0,.8),rgba(0,0,0,.2) 36%,rgba(0,0,0,.05) 62%,rgba(0,0,0,.6))}
+#field{display:none}
 #dbg{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);display:none;gap:12px;align-items:center;padding:10px 16px;border-radius:14px;
   background:rgba(14,16,22,.9);color:#cfd5e3;font:13px system-ui;z-index:50;direction:ltr}
 #dbg input{width:420px}#dbg span{font-variant-numeric:tabular-nums;min-width:6ch}
@@ -90,6 +95,7 @@ svg{overflow:visible}
 <body>
 <div id="stage">
   <div id="bg"><div class="blob" id="b1"></div><div class="blob" id="b2"></div></div>
+  <div id="foot"><div id="fshade"></div></div>
   <svg width="0" height="0" style="position:absolute">
     <defs>
       <linearGradient id="gBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a505a"/><stop offset=".45" stop-color="#1b1e23"/><stop offset="1" stop-color="#050506"/></linearGradient>
@@ -178,6 +184,8 @@ const LOGO=q.get('logo')||'';if(LOGO)$$('.limg').forEach(i=>{i.src=LOGO;i.style.
 function line(id,text,cls,top){const d=document.createElement('div');d.className='line '+cls;d.id=id;d.style.top=top+'px';
   d.innerHTML=text.split('|').map(r=>r.split(' ').map(w=>w.startsWith('*')?`<span class="w acc">${w.slice(1)}</span>`:`<span class="w">${w}</span>`).join(' ')).join('<br>');$('#txt').appendChild(d);return d;}
 line('t1','شفت *هالكمية|من السيارات؟','xl',230).style.fontSize='128px';
+line('tB','الموجودة في *الساحة|في *عُمان','l',230).style.fontSize='96px';
+line('tA','وراء كل|*هالسيارات','l',230);
 line('t2','كيف وصلت|من *أمريكا إلى *عُمان؟','l',220).style.fontSize='94px';
 line('t3','فريق يتابع|ويعمل *بصمت','l',220);
 line('t4','*يحسب السيارة','l',260);
@@ -214,25 +222,24 @@ const plane=$('#plane'),FIELD=[];const cols=['#gRed','#gBody','#gBody','#gBody']
 for(let r=0;r<9;r++)for(let c=0;c<6;c++){const i=r*6+c,el=document.createElement('div');el.className='fc';
   el.innerHTML=`<svg viewBox="0 0 900 300" width="300" height="100"><use href="#car" style="--body:url(${hash(i)<.18?'#gRed':'#gBody'})"/></svg>`;
   const x=110+c*360+(r%2)*170-60, y=r*250;el.style.left=x+'px';el.style.top=y+'px';plane.appendChild(el);FIELD.push({el,d:hash(i+9)*1.6+r*.12});}
-say(.5,'#t1',{stagger:.12});
+say(.5,'#t1',{stagger:.12});unsay(B.cut2-.15,'#t1');say(B.cut2+.1,'#tB',{stagger:.1});
 /* ---------- 2 ASK: rewind glitch -> dark map with the flight arc ---------- */
-unsay(B.ask-.2,'#t1');
+unsay(B.ask-.2,'#tB');
 tl.set('#scan',{opacity:1},B.ask);tl.set('#scan',{opacity:0},B.ask+.8);
 tl.set('#rew',{opacity:1},B.ask);tl.to('#rew',{opacity:0,duration:.1,repeat:3,yoyo:true},B.ask);tl.set('#rew',{opacity:0},B.ask+.5);
 tl.to('#s1',{x:700,filter:'blur(28px) hue-rotate(90deg)',duration:.4,ease:'power2.in'},B.ask);hideSc(B.ask+.4,'#s1');
 showSc(B.ask+.3,'#smap');tl.fromTo('#smap',{x:-700,filter:'blur(28px)'},{x:0,filter:'blur(0px)',duration:.5,ease:'expo.out',immediateRender:false},B.ask+.3);
 say(B.ask+.8,'#t2');unsay(B.team-.3,'#t2');
-/* ---------- 3 TEAM: glass tracking card ---------- */
-push(B.team-.2,'#smap','#scard');
-tl.fromTo('#cardIn',{rotationY:-35,rotationX:12,y:200},{rotationY:0,rotationX:0,y:0,duration:.9,ease:'expo.out',immediateRender:false},B.team);
-say(B.team+.3,'#t3',{stagger:.1});
-['#k1','#k2','#k3','#k4'].forEach((k,i)=>tl.set(k,{className:'st done'},B.team+1.2+i*.8));
-tl.fromTo('#scanl',{x:0},{x:860,duration:1.4,ease:'sine.inOut',repeat:2,yoyo:true,immediateRender:false},B.team+.6);
-unsay(B.calc-.2,'#t3');
-/* ---------- 4 CALC: card flips to the cost breakdown ---------- */
-tl.to('#cardIn',{rotationY:180,duration:.55,ease:'power3.inOut'},B.calc-.1);
-say(B.calc+.15,'#t4');
-$$('.bar u span').forEach((s,i)=>tl.fromTo(s,{width:'0%'},{width:(60+hash(i+3)*38)+'%',duration:.5,ease:'expo.out',immediateRender:false},B.calc+.35+i*.15));
+/* ---------- 3 TEAM: real footage of the yard and the team ---------- */
+const mapOut=t=>{tl.to('#smap',{scale:2.4,opacity:0,filter:'blur(24px)',duration:.3,ease:'power3.in'},t);hideSc(t+.3,'#smap');tl.set('#smap',{scale:1,opacity:1,filter:'blur(0px)'},t+.31);};
+mapOut(B.team-.3);
+say(B.team+.15,'#tA',{stagger:.1});unsay(B.team2-.15,'#tA');
+say(B.team2+.1,'#t3',{stagger:.1});unsay(B.calc-.25,'#t3');
+/* ---------- 4 CALC: glass cost card over a blurred car shot ---------- */
+showSc(B.calc-.1,'#scard');
+tl.fromTo('#cardIn',{rotationY:120,rotationX:16,y:300,scale:.8},{rotationY:180,rotationX:0,y:0,scale:1,duration:.7,ease:'expo.out',immediateRender:false},B.calc-.1);
+say(B.calc+.1,'#t4');
+$$('.bar u span').forEach((s,i)=>tl.fromTo(s,{width:'0%'},{width:(60+hash(i+3)*38)+'%',duration:.5,ease:'expo.out',immediateRender:false},B.calc+.3+i*.15));
 unsay(B.ship-.15,'#t4');
 /* ---------- 5 SHIP ---------- */
 whip(B.ship-.1,'#scard','#sship',1);
@@ -267,8 +274,7 @@ say(B.sea+.25,'#t8');say(B.sea+.7,'#t8b',{stagger:.04});unsay(B.oman-.2,'#t8');u
 say(B.oman+.15,'#t9');flash(B.pin+.05,.35);SHAKES.push([B.pin+.05,14]);
 unsay(B.yard-.2,'#t9');
 /* ---------- 10 YARD ---------- */
-push(B.yard-.15,'#smap','#syard');
-tl.fromTo('#frame',{rotationY:30,rotationX:10,y:300},{rotationY:0,rotationX:0,y:0,duration:.8,ease:'expo.out',immediateRender:false},B.yard);
+mapOut(B.yard-.3);
 say(B.yard+.2,'#t10');unsay(B.close-.2,'#t10');
 /* ---------- 11 CLOSE ---------- */
 push(B.close-.15,'#syard','#sbrand');tl.set('#logo',{y:-200,scale:1},B.close);
@@ -277,6 +283,7 @@ tl.fromTo('#logo',{scale:3.4,filter:'blur(30px)',rotation:20},{scale:1,filter:'b
 ringBurst(B.close+.4,'#ring1',2.8);ringBurst(B.close+.55,'#ring2',2.2);
 tl.fromTo('#logo',{'--sx':'-200px'},{'--sx':'760px',duration:1,ease:'power2.inOut',immediateRender:false},B.close+1.2);
 say(B.close+.9,'#t11',{stagger:.07});say(B.close+1.9,'#t12',{stagger:.02});
+[B.cut2,B.team-.15,B.team2,B.team3,B.yard2].forEach(t=>{flash(t,.35);SHAKES.push([t,10]);});
 tl.to({},{duration:.01},DUR);
 
 /* ---------- map (dark) ---------- */
@@ -314,6 +321,26 @@ function renderMap(t){
   omanP.setAttribute('fill',t>B.pin?'#7a0a1a':'#3a0a12');
   mapCam.setAttribute('transform',`translate(540 1000) scale(${z*(1+Math.sin(t*.7)*.01)}) translate(${-cx} ${-cy})`);}
 
+/* ---------- footage: each shot lands exactly when the voice names it ---------- */
+const FOOT=[ // shot, from, to, rate, mode (f = full screen, b = blurred backdrop)
+ [1,0,B.cut2,.9,'f'],[2,B.cut2,B.ask,.7,'f'],
+ [5,B.team-.15,B.team2,.9,'f'],[3,B.team2,B.team3,.8,'f'],[6,B.team3,B.calc-.05,.8,'f'],
+ [4,B.calc-.05,B.ship-.05,.9,'b'],
+ [1,B.brand-.1,B.auction-.1,.4,'b'],
+ [8,B.yard-.1,B.yard2,.75,'f'],[9,B.yard2,B.close,.8,'f'],
+ [7,B.close-.1,DUR,.5,'b']];
+const FW=[];
+function renderFoot(t){let shade=0;
+  for(const w of FW){const[n,t0,t1,r,m]=w.d,v=w.el;if(t<t0||t>=t1){v.style.opacity=0;continue;}
+    const u=t-t0,d=t1-t0;
+    if(m==='f'){const e=1-Math.pow(1-clamp(u/.4,0,1),4),ex=smooth((u-(d-.2))/.2);
+      const sc=1.08-.06*(u/d)+.32*(1-e)+.28*ex,bl=20*(1-e)+16*ex,br=1+.8*(1-e);
+      v.style.opacity=clamp(u/.06,0,1);v.style.filter=`blur(${bl.toFixed(1)}px) brightness(${br.toFixed(2)})`;
+      v.style.transform=`translate(${(Math.sin(u*.9+n)*14).toFixed(1)}px,0) scale(${sc.toFixed(4)})`;shade=Math.max(shade,clamp(u/.3,0,1));}
+    else{const o=smooth(u/.45)*(1-smooth((u-(d-.3))/.3));v.style.opacity=o;v.style.filter='blur(16px) brightness(.42) saturate(.6)';
+      v.style.transform=`scale(${(1.18+.05*u/d).toFixed(4)})`;}}
+  $('#fshade').style.opacity=shade;}
+
 /* ---------- per-frame render (pure function of t) ---------- */
 const stk=$('#streaks');for(let i=0;i<26;i++){const d=document.createElement('div');d.className='stk';stk.appendChild(d);}
 const sks=[...stk.children];
@@ -335,13 +362,13 @@ function render(){const t=tl.time();
   /* camera shake */
   let sx=0,sy=0;for(const[s,a]of SHAKES){const k=t-s;if(k>0&&k<.45){const e=(1-k/.45);sx+=Math.sin(k*90)*a*e;sy+=Math.cos(k*77)*a*e;}}
   $('#txt').style.transform=$('#sauc').style.translate=`${sx}px ${sy}px`;$('#smap').style.translate=`${sx}px ${sy}px`;
-  renderMap(t);}
+  renderFoot(t);renderMap(t);}
 gsap.ticker.add(render);
 
 /* ---------- footage on the timeline clock (Bang Motion clip()) ---------- */
 var CLIPS=[];
-function clip(el,o){o=o||{};el.muted=true;el.playsInline=true;el.loop=false;try{el.pause();}catch(e){}const c={el,at:o.at||0,inT:o.in||0,out:o.out??null,rate:o.rate||1,hold:!!o.hold};CLIPS.push(c);return c;}
-function clipTime(c,t){const end=c.out!=null?c.out:(isFinite(c.el.duration)?c.el.duration:1e9);const lt=(t-c.at)*c.rate;if(lt<0)return null;let vt=c.inT+lt;if(vt>end-1/120){if(!c.hold)return null;vt=end-1/60;}return vt;}
+function clip(el,o){o=o||{};el.muted=true;el.playsInline=true;el.loop=false;try{el.pause();}catch(e){}const c={el,end:o.end??null,at:o.at||0,inT:o.in||0,out:o.out??null,rate:o.rate||1,hold:!!o.hold};CLIPS.push(c);return c;}
+function clipTime(c,t){if(c.end!=null&&t>=c.end)return null;const end=c.out!=null?c.out:(isFinite(c.el.duration)?c.el.duration:1e9);const lt=(t-c.at)*c.rate;if(lt<0)return null;let vt=c.inT+lt;if(vt>end-1/120){if(!c.hold)return null;vt=end-1/60;}return vt;}
 function syncClips(t,playing){for(const c of CLIPS){const v=c.el,vt=clipTime(c,t);if(vt===null){if(!v.paused)v.pause();continue;}
   if(playing){if(v.paused)v.play().catch(()=>{});if(Math.abs(v.currentTime-vt)>.2)v.currentTime=vt;}else{if(!v.paused)v.pause();if(Math.abs(v.currentTime-vt)>1/90)v.currentTime=vt;}}}
 function seekClips(t){return Promise.all(CLIPS.map(c=>new Promise(res=>{const v=c.el,vt=clipTime(c,t);try{v.pause();}catch(e){}if(vt===null)return res();
@@ -352,6 +379,8 @@ const Y1=q.get('yard')||'',Y2=q.get('yard2')||Y1;
 if(Y1){$('#yard1').src=Y1;clip($('#yard1'),{at:0,in:+(q.get('yardin')||0),hold:true});tl.set('#yardv',{opacity:1},0);tl.set('#field',{opacity:.0},0);
   const sh=document.createElement('div');sh.style.cssText='position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.7),rgba(0,0,0,.1) 45%,rgba(0,0,0,.5))';$('#yardv').appendChild(sh);}
 if(Y2){$('#yard2').src=Y2;$('#framePh').style.display='none';clip($('#yard2'),{at:B.yard,in:+(q.get('yard2in')||3),hold:true});}
+FOOT.forEach(d=>{const v=document.createElement('video');v.className='fv';v.muted=true;v.preload='auto';v.src=`assets/shots/s${d[0]}.mp4`;
+  $('#foot').insertBefore(v,$('#fshade'));FW.push({d,el:v});clip(v,{at:d[1],rate:d[3],hold:true,end:d[2]});});
 gsap.ticker.add(()=>{if(CLIPS.length)syncClips(tl.time(),!tl.paused());});
 
 /* ---------- playback: autoplay + loop, ?debug=1 scrub, ?clean=1 export ---------- */
