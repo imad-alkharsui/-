@@ -9,7 +9,7 @@ await p.goto('file://' + file + '?clean=1' + qs);
 await p.waitForFunction('window.OPENER && window.OPENER.ready && window.OPENER.clipsReady()', { timeout: 60000 });
 const DUR = await p.evaluate(() => window.OPENER.DURATION), N = Math.ceil(DUR * FPS);
 const args = ['-y', '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-'];
-if (audio) args.push('-i', audio, '-map', '0:v', '-map', '1:a', '-c:a', 'aac', '-b:a', '192k', '-shortest');
+if (audio) args.push('-i', audio, '-map', '0:v', '-map', '1:a', '-af', 'apad', '-c:a', 'aac', '-b:a', '192k', '-t', String(DUR));
 args.push('-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out);
 const ff = spawn('ffmpeg', args, { stdio: ['pipe', 'ignore', 'inherit'] });
 for (let i = 0; i < N; i++) {
