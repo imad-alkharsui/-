@@ -1,72 +1,87 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
-<!-- Built with the Bang Motion skill (MIT, github.com/bangtutorial/bang-motion); collage assets drawn with Claude Drawing (MIT, github.com/cloveric/claude-drawing-skill) -->
+<!-- Built with the Bang Motion skill (MIT, github.com/bangtutorial/bang-motion) -->
 <head>
 <meta charset="utf-8">
 <title>سيارات | SAYARAT — من أمريكا إلى عُمان</title>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <style>
-:root{--ink:#1d2433;--red:#c8102e;--green:#1e8a3c;--paper:#efe6d2}
-html,body{margin:0;height:100%;background:#111;overflow:hidden}
-#stage{position:absolute;left:50%;top:50%;width:1080px;height:1920px;overflow:hidden;background:var(--paper) url(assets/paper.jpg) 0 0/1080px 1920px;
-  font-family:'Tajawal',sans-serif;color:var(--ink);direction:rtl}
-.view{position:absolute;inset:0}
-.off{visibility:hidden}
-/* side view world */
-#world{position:absolute;inset:0;transform-origin:540px 1400px}
-.strip{position:absolute;left:0;top:780px;height:760px;width:3600px}
-.strip img{display:block;height:760px;width:3600px}
-#ground{position:absolute;left:-200px;right:-200px;top:1530px;height:600px;background:#cdbf9e}
-#hero{position:absolute;left:189px;top:1250px;width:702px;height:281px;transform-origin:351px 270px}
-#hero .body{position:absolute;inset:0;width:702px;height:281px}
-#hero .wh{position:absolute;width:140px;height:140px;top:134px}
-#truck{position:absolute;top:1208px;width:1170px;height:328px}
-#gavel{position:absolute;left:560px;top:760px;width:340px;transform-origin:85% 90%}
-#tint{position:absolute;inset:0;background:linear-gradient(#bcd7e8 0%,rgba(188,215,232,0) 55%);mix-blend-mode:multiply;opacity:.8}
-/* yard footage, full bleed (opening) */
-#yardv{background:#2a2a2a}
-#yardv video{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover}
-#yardPh{position:absolute;inset:0;overflow:hidden}
-#yardPh img{position:absolute;left:-1500px;top:300px;height:1520px;width:7200px}
-#yardPh .ph{position:absolute;left:90px;right:90px;bottom:330px;padding:24px;border:6px dashed rgba(255,255,255,.8);border-radius:24px;color:#fff;
-  font-weight:800;font-size:46px;text-align:center;background:rgba(0,0,0,.45)}
-#yardShade{position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.62),rgba(0,0,0,0) 45%,rgba(0,0,0,0) 75%,rgba(0,0,0,.4))}
-#rew{position:absolute;left:0;right:0;top:820px;text-align:center;font-size:260px;color:#fff;opacity:0;letter-spacing:-.1em;direction:ltr;font-family:'Tajawal';font-weight:800}
-#scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.07) 0 3px,transparent 3px 7px);opacity:0;pointer-events:none}
-/* map */
-#mapv{background:#9cc6d8 url(assets/paper.jpg) 0 0/1080px 1920px;background-blend-mode:multiply}
-#mapv svg{position:absolute;inset:0;width:1080px;height:1920px;overflow:visible}
-/* brand wipe */
-#wipe{position:absolute;left:-110px;top:-140px;width:1300px;height:2200px;transform:translateX(1300px)}
-/* text */
-.line{position:absolute;left:50px;right:50px;text-align:center;font-family:'Lalezar',sans-serif;line-height:1.15;opacity:0}
-.w{display:inline-block;opacity:0}
-.big{font-size:128px}
-.mid{font-size:96px}
-.small{font-family:'Tajawal',sans-serif;font-weight:800;font-size:58px}
-.light{color:#fbf6ea;text-shadow:0 6px 24px rgba(0,0,0,.35)}
-/* footage frame (closing) */
-#frame{position:absolute;left:70px;top:500px;width:940px;height:700px;opacity:0;transform-origin:50% 100%}
-#frame img.bgf{position:absolute;inset:0;width:940px;height:700px}
-#frame .clipbox{position:absolute;left:44px;top:44px;width:852px;height:612px;overflow:hidden;background:#d8c7a3}
-#frame video{width:100%;height:100%;object-fit:cover;display:block}
-#frame .ph2{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:52px;color:#6b4a2b;
-  background:repeating-linear-gradient(-45deg,rgba(255,255,255,.18) 0 30px,transparent 30px 60px)}
-/* receipt: the team "counts the car" */
-#receipt{position:absolute;left:160px;top:330px;width:760px;height:1100px;opacity:0}
-#receipt img{position:absolute;inset:0;width:760px;height:1100px}
-#receipt .rows{position:absolute;left:70px;right:70px;top:100px}
-.row{display:flex;align-items:center;gap:22px;font-weight:800;font-size:54px;height:118px;border-bottom:4px dashed rgba(29,36,51,.25);opacity:0}
-.row .ck{width:62px;height:62px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-size:44px;flex:none}
-.row.total{border-bottom:none;color:var(--red);font-family:'Lalezar';font-weight:400;font-size:76px;height:150px}
-/* logo */
-#brand{position:absolute;left:0;right:0;top:300px;text-align:center;opacity:0}
-#logo{position:relative;display:inline-block;width:520px;height:520px;border-radius:50%;background:#0d0d0d;box-shadow:0 0 0 10px #0d0d0d,0 0 0 18px #f3efe6,0 18px 40px rgba(0,0,0,.35)}
-#logo img{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover;display:none}
-#logo .lt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff}
-#logo .ar{font-family:'Lalezar';font-size:190px;line-height:.9;margin-top:30px}
-#logo .en{font-family:'Tajawal';font-weight:800;font-size:40px;letter-spacing:.45em;margin-right:-.45em;border-top:4px solid #fff;padding-top:8px}
+:root{--red:#ff1f3d;--red2:#c8102e;--steel:#9aa6b6;--ink:#0a0a0c}
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1080px;height:1920px;overflow:hidden;background:var(--ink);font-family:'Alexandria',sans-serif;color:#fff;direction:rtl}
+.sc{position:absolute;inset:0;visibility:hidden}
+.on{visibility:visible}
+svg{overflow:visible}
+/* background: two drifting lights + grain + vignette */
+#bg{position:absolute;inset:-200px}
+.blob{position:absolute;width:1400px;height:1400px;border-radius:50%;filter:blur(140px);opacity:.55}
+#b1{background:radial-gradient(circle,#ff1f3d 0,#7a0a1a 45%,transparent 70%)}
+#b2{background:radial-gradient(circle,#5f7590 0,#1d2633 45%,transparent 70%)}
+#grain{position:absolute;inset:-60px;background:url(assets/grain.png);opacity:.10;mix-blend-mode:overlay;pointer-events:none}
+#vig{position:absolute;inset:0;background:radial-gradient(75% 60% at 50% 50%,transparent 55%,rgba(0,0,0,.75));pointer-events:none}
 #flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+#streaks{position:absolute;inset:0;pointer-events:none}
+.stk{position:absolute;height:4px;border-radius:2px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.85),transparent)}
+#scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.08) 0 3px,transparent 3px 7px);opacity:0;pointer-events:none}
+/* text */
+.line{white-space:nowrap;position:absolute;left:40px;right:40px;text-align:center;line-height:1.12;opacity:0;font-weight:900;letter-spacing:-.01em;text-shadow:0 0 40px rgba(255,31,61,.25),0 8px 30px rgba(0,0,0,.6)}
+.w{display:inline-block;opacity:0}
+.xl{font-size:150px}.l{font-size:118px}.m{font-size:88px}.s{font-size:54px;font-weight:500;letter-spacing:.02em}
+.acc{color:var(--red)}
+/* hook: field of cars */
+#field{position:absolute;left:-600px;right:-600px;top:700px;height:2400px;perspective:1100px;perspective-origin:50% 0}
+#plane{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:50% 0;transform:rotateX(62deg)}
+.fc{position:absolute;width:300px;height:120px}
+#yardv{position:absolute;inset:0;opacity:0}
+#yardv video{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover}
+#rew{position:absolute;left:0;right:0;top:860px;text-align:center;font-size:240px;opacity:0;direction:ltr;font-weight:900}
+/* maps */
+.mapsvg{position:absolute;inset:0;width:1080px;height:1920px}
+/* HUD card */
+#card{position:absolute;left:90px;top:560px;width:900px;height:860px;transform-style:preserve-3d;perspective:1600px}
+.face{position:absolute;inset:0;border-radius:44px;background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.04));border:2px solid rgba(255,255,255,.22);
+  box-shadow:0 40px 120px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.3);backdrop-filter:blur(18px);backface-visibility:hidden;overflow:hidden}
+#back{transform:rotateY(180deg)}
+#cardIn{position:absolute;inset:0;transform-style:preserve-3d}
+.hcar{position:absolute;left:70px;top:70px;width:760px}
+#scanl{position:absolute;top:40px;width:6px;height:330px;background:linear-gradient(transparent,#ff1f3d,transparent);box-shadow:0 0 30px #ff1f3d;left:-20px}
+.steps{position:absolute;left:70px;right:70px;top:430px}
+.st{display:flex;align-items:center;gap:26px;height:92px;font-size:46px;font-weight:800;color:rgba(255,255,255,.35)}
+.st i{width:46px;height:46px;border-radius:50%;border:4px solid rgba(255,255,255,.3);flex:none;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:28px}
+.st.done{color:#fff}.st.done i{background:var(--red);border-color:var(--red);box-shadow:0 0 24px var(--red)}
+.bars{position:absolute;left:70px;right:70px;top:90px}
+.bar{margin-bottom:46px}
+.bar b{display:flex;justify-content:space-between;font-size:44px;font-weight:800;margin-bottom:16px}
+.bar u{display:block;height:20px;border-radius:10px;background:rgba(255,255,255,.12);overflow:hidden;text-decoration:none}
+.bar u span{display:block;height:100%;width:0;border-radius:10px;background:linear-gradient(90deg,#ff1f3d,#ff7a8a);box-shadow:0 0 20px #ff1f3d;margin-right:0;margin-left:auto}
+.bar em{font-style:normal;color:#5fe08a}
+/* ship */
+#sea{position:absolute;left:-100px;right:-100px;top:1250px;height:800px;background:linear-gradient(#0d1b2a,#05080c)}
+#ship{position:absolute;top:980px;width:1300px}
+/* logo */
+.logo{position:absolute;left:50%;top:50%;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;background:#000;
+  box-shadow:0 0 0 10px #000,0 0 0 18px #fff,0 0 120px rgba(255,31,61,.45)}
+.logo img{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover;display:none}
+.logo .lt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.logo .ar{font-weight:900;font-size:170px;line-height:1;margin-top:10px}
+.logo .en{font-weight:800;font-size:40px;letter-spacing:.5em;margin-right:-.5em;border-top:4px solid #fff;padding-top:10px}
+.sweep{position:absolute;inset:0;border-radius:50%;overflow:hidden}
+.sweep::after{content:'';position:absolute;top:-20%;bottom:-20%;width:160px;left:var(--sx,-200px);background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:rotate(18deg)}
+.ring{position:absolute;left:50%;top:50%;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;border:6px solid #ff1f3d;opacity:0}
+.pt{position:absolute;left:540px;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 14px #ff1f3d}
+/* auction */
+#spot{position:absolute;left:0;right:0;top:700px;height:1100px;background:radial-gradient(50% 45% at 50% 60%,rgba(255,255,255,.18),transparent 70%)}
+#acar{position:absolute;left:90px;top:1120px;width:900px}
+#floor{position:absolute;left:-200px;right:-200px;top:1430px;height:600px;background:linear-gradient(rgba(255,255,255,.06),transparent 40%)}
+#gavel{opacity:0;position:absolute;left:520px;top:700px;width:420px;transform-origin:88% 88%}
+#sold{position:absolute;left:0;right:0;top:500px;text-align:center;opacity:0}
+#sold span{display:inline-block;border:10px solid var(--red);color:var(--red);font-weight:900;font-size:120px;padding:10px 50px;border-radius:24px;transform:rotate(-8deg);
+  text-shadow:0 0 30px rgba(255,31,61,.6);box-shadow:0 0 40px rgba(255,31,61,.4),inset 0 0 30px rgba(255,31,61,.3)}
+/* yard frame */
+#frame{position:absolute;left:80px;top:560px;width:920px;height:1220px;border-radius:40px;overflow:hidden;border:3px solid rgba(255,255,255,.35);box-shadow:0 50px 140px rgba(0,0,0,.7)}
+#frame video{width:100%;height:100%;object-fit:cover}
+#framePh{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font-size:52px;font-weight:800;color:rgba(255,255,255,.75);
+  background:repeating-linear-gradient(-45deg,rgba(255,255,255,.06) 0 30px,transparent 30px 60px),#15171b}
 #dbg{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);display:none;gap:12px;align-items:center;padding:10px 16px;border-radius:14px;
   background:rgba(14,16,22,.9);color:#cfd5e3;font:13px system-ui;z-index:50;direction:ltr}
 #dbg input{width:420px}#dbg span{font-variant-numeric:tabular-nums;min-width:6ch}
@@ -74,201 +89,252 @@ html,body{margin:0;height:100%;background:#111;overflow:hidden}
 </head>
 <body>
 <div id="stage">
-  <!-- SIDE VIEW -->
-  <div id="side" class="view off">
-    <div id="world">
-      <div id="tint"></div>
-      <div id="ground"></div>
-      <div class="strip" id="sUsa"><img src="assets/strip_usa.png" alt=""></div>
-      <div class="strip off" id="sRoad"><img src="assets/strip_road.png" alt=""></div>
-      <div class="strip off" id="sOman"><img src="assets/strip_oman.png" alt=""></div>
-      <img id="gavel" src="assets/gavel.png" alt="" style="opacity:0">
-      <img id="truck" class="off" src="assets/truck.png" alt="">
-      <div id="hero"><img class="body" src="assets/car.png" alt="">
-        <img class="wh" id="w1" src="assets/wheel.png" alt="" style="left:78px"><img class="wh" id="w2" src="assets/wheel.png" alt="" style="left:492px"></div>
-      <div id="frame"><img class="bgf" src="assets/sheet_frame.png" alt="">
-        <div class="clipbox"><video id="yard2" muted playsinline preload="auto"></video><div class="ph2" id="yardPh2">لقطات الساحة<br>هنا</div></div></div>
+  <div id="bg"><div class="blob" id="b1"></div><div class="blob" id="b2"></div></div>
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <linearGradient id="gBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a505a"/><stop offset=".45" stop-color="#1b1e23"/><stop offset="1" stop-color="#050506"/></linearGradient>
+      <linearGradient id="gRed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff4a62"/><stop offset=".45" stop-color="#b30c26"/><stop offset="1" stop-color="#3a020a"/></linearGradient>
+      <linearGradient id="gGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fa3b8"/><stop offset=".5" stop-color="#1b2430"/><stop offset="1" stop-color="#05070a"/></linearGradient>
+      <radialGradient id="gHead"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#dfe9ff"/><stop offset="1" stop-color="rgba(220,233,255,0)"/></radialGradient>
+      <radialGradient id="gTail"><stop offset="0" stop-color="#ff6a7a"/><stop offset="1" stop-color="rgba(255,31,61,0)"/></radialGradient>
+      <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      <!-- glossy sedan, side view, nose LEFT; 900 x 300 -->
+      <symbol id="car" viewBox="0 0 900 300">
+        <ellipse cx="450" cy="282" rx="430" ry="16" fill="rgba(0,0,0,.6)"/>
+        <path d="M58 214 C56 186 78 168 122 162 L262 150 C304 110 366 82 436 78 L606 78 C676 82 728 118 772 150 L858 166 C882 172 892 192 890 216 L886 238 L60 238 Z" fill="var(--body,url(#gBody))"/>
+        <path d="M122 166 L262 154 C304 114 366 86 436 82 L606 82 C676 86 728 122 772 154 L858 170" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="3"/>
+        <path d="M296 150 C328 114 372 94 432 92 L522 92 L522 150 Z" fill="url(#gGlass)"/>
+        <path d="M536 92 L604 92 C650 95 690 120 722 150 L536 150 Z" fill="url(#gGlass)"/>
+        <path d="M70 200 L120 196" stroke="rgba(255,255,255,.3)" stroke-width="3"/>
+        <rect x="66" y="176" width="54" height="16" rx="8" fill="#eef4ff" filter="url(#glow)"/>
+        <rect x="846" y="182" width="40" height="18" rx="6" fill="#ff1f3d" filter="url(#glow)"/>
+        <g class="wh"><circle cx="220" cy="238" r="58" fill="#0a0a0b"/><circle cx="220" cy="238" r="40" fill="#2a2e35" stroke="#9aa6b6" stroke-width="4"/>
+          <g stroke="#9aa6b6" stroke-width="7" stroke-linecap="round"><path d="M220 238 L220 202"/><path d="M220 238 L254 227"/><path d="M220 238 L241 267"/><path d="M220 238 L199 267"/><path d="M220 238 L186 227"/></g><circle cx="220" cy="238" r="9" fill="#9aa6b6"/></g>
+        <g class="wh"><circle cx="720" cy="238" r="58" fill="#0a0a0b"/><circle cx="720" cy="238" r="40" fill="#2a2e35" stroke="#9aa6b6" stroke-width="4"/>
+          <g stroke="#9aa6b6" stroke-width="7" stroke-linecap="round"><path d="M720 238 L720 202"/><path d="M720 238 L754 227"/><path d="M720 238 L741 267"/><path d="M720 238 L699 267"/><path d="M720 238 L686 227"/></g><circle cx="720" cy="238" r="9" fill="#9aa6b6"/></g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- 1 HOOK: a field of cars -->
+  <div class="sc on" id="s1">
+    <div id="field"><div id="plane"></div></div>
+    <div id="yardv"><video id="yard1" muted playsinline preload="auto"></video></div>
+  </div>
+  <!-- 2 ASK / 8 SEA / 9 OMAN: dark map -->
+  <div class="sc" id="smap"><svg class="mapsvg" viewBox="0 0 1080 1920"><g id="mapCam"></g></svg></div>
+  <!-- 3-4 TEAM / CALC: glass card that flips -->
+  <div class="sc" id="scard"><div id="card"><div id="cardIn">
+    <div class="face" id="front">
+      <svg class="hcar" viewBox="0 0 900 300"><use href="#car" style="--body:url(#gRed)"/></svg><div id="scanl"></div>
+      <div class="steps">
+        <div class="st" id="k1"><i>✓</i>المزاد</div><div class="st" id="k2"><i>✓</i>النقل للميناء</div>
+        <div class="st" id="k3"><i>✓</i>الشحن البحري</div><div class="st" id="k4"><i>✓</i>الوصول إلى عُمان</div></div>
     </div>
-  </div>
-  <!-- YARD FOOTAGE (opening hook) -->
-  <div id="yardv" class="view">
-    <div id="yardPh"><img src="assets/strip_oman.png" alt=""><div class="ph">مكان فيديو الساحة: يُركَّب هنا عند وصوله</div></div>
-    <video id="yard1" muted playsinline preload="auto"></video>
-    <div id="yardShade"></div>
-    <div id="rew">◀◀</div>
-  </div>
-  <!-- MAP -->
-  <div id="mapv" class="view off"><svg viewBox="0 0 1080 1920"><g id="mapCam"></g></svg></div>
-  <div id="scan"></div>
-  <!-- receipt -->
-  <div id="receipt"><img src="assets/sheet_receipt.png" alt=""><div class="rows">
-    <div class="row"><span class="ck">✓</span>سعر السيارة والمزاد</div>
-    <div class="row"><span class="ck">✓</span>النقل للميناء</div>
-    <div class="row"><span class="ck">✓</span>الشحن البحري</div>
-    <div class="row"><span class="ck">✓</span>الجمارك والأوراق</div>
-    <div class="row total">من الألف إلى الياء</div></div></div>
-  <img id="wipe" src="assets/sheet_black.png" alt="">
-  <div id="brand"><div id="logo"><img id="logoImg" alt=""><div class="lt"><div class="ar">سيارات</div><div class="en">SAYARAT</div></div></div></div>
+    <div class="face" id="back"><div class="bars">
+      <div class="bar"><b>سعر السيارة<em>✓</em></b><u><span></span></u></div>
+      <div class="bar"><b>رسوم المزاد<em>✓</em></b><u><span></span></u></div>
+      <div class="bar"><b>الشحن<em>✓</em></b><u><span></span></u></div>
+      <div class="bar"><b>الجمارك<em>✓</em></b><u><span></span></u></div>
+      <div class="bar"><b>التخليص<em>✓</em></b><u><span></span></u></div></div></div>
+  </div></div></div>
+  <!-- 5 SHIP -->
+  <div class="sc" id="sship"><div id="sea"></div>
+    <svg id="ship" viewBox="0 0 1300 420"><path d="M40 250 L1260 250 L1160 400 L130 400 Z" fill="#11161d" stroke="rgba(255,255,255,.35)" stroke-width="3"/>
+      <path d="M40 250 L1260 250" stroke="#ff1f3d" stroke-width="8" filter="url(#glow)"/>
+      <g id="boxes"></g><rect x="1080" y="70" width="110" height="180" fill="#e9edf2"/><rect x="1092" y="90" width="86" height="22" fill="#1b2430"/></svg></div>
+  <!-- 6 / 11 BRAND -->
+  <div class="sc" id="sbrand"><div id="parts"></div><div class="ring" id="ring1"></div><div class="ring" id="ring2"></div>
+    <div class="logo" id="logo"><img class="limg" alt=""><div class="lt"><div class="ar">سيارات</div><div class="en">SAYARAT</div></div><div class="sweep" id="sweep"></div></div></div>
+  <!-- 7 AUCTION -->
+  <div class="sc" id="sauc"><div id="spot"></div><div id="floor"></div>
+    <svg id="acar" viewBox="0 0 900 300"><use href="#car" style="--body:url(#gRed)"/></svg>
+    <svg id="gavel" viewBox="0 0 420 420"><rect x="186" y="150" width="34" height="250" rx="12" fill="#8b5a2b"/><rect x="60" y="40" width="300" height="130" rx="18" fill="#5a3516"/>
+      <rect x="60" y="40" width="40" height="130" rx="10" fill="#d4a24a"/><rect x="320" y="40" width="40" height="130" rx="10" fill="#d4a24a"/></svg>
+    <div id="sold"><span>تم الشراء</span></div><div class="ring" id="ring3" style="top:1250px"></div></div>
+  <!-- 10 YARD -->
+  <div class="sc" id="syard"><div id="frame"><video id="yard2" muted playsinline preload="auto"></video><div id="framePh">لقطات ساحة سيارات<br>في عُمان</div></div></div>
+
+  <div id="streaks"></div>
   <div id="txt"></div>
-  <div id="flash"></div>
+  <div id="rew">◀◀</div>
+  <div id="scan"></div>
+  <div id="grain"></div><div id="vig"></div><div id="flash"></div>
   <div id="dbg"><button id="dPlay">Pause</button><input id="dScrub" type="range" min="0" max="1000" value="0"><span id="dClock">0.00s</span></div>
 </div>
-<audio id="vo" src="assets/vo.m4a" preload="auto"></audio>
+<audio id="vo" src="assets/mix.m4a" preload="auto"></audio>
 <script src="assets/gsap.min.js"></script>
 <script src="assets/mapdata.js"></script>
+<script src="assets/timing.js"></script>
 <script>
-/* ============ TIMING — taken from the pauses in the voice-over (assets/vo.m4a) ============
-   0.7  شفت هالكمية من السيارات الموجودة في الساحة في عُمان؟
-   4.6  أكيد تتساءل كيف وصلت هالسيارات من أمريكا إلى عُمان
-   9.2  أكيد وراء كل هالسيارات اللي تشوفها فريق يتابع ويعمل بصمت
-  14.3  ويحسب السيارة     15.85 ويشحن السيارة، وفريقنا أكيد موجود عشان يساعدك في رحلتك لاستيراد السيارات من أمريكا
-  22.9  بداية من اختيار السيارة وشرائها من المزادات
-  26.45 مروراً بإجراءات الشحن، وحتى وصولها إلى أراضي السلطنة (ends 29.2)                                   */
-const B={hook:0, ask:4.6, team:9.2, calc:14.3, ship:15.85, brand:17.0, auction:22.85, sea:26.4, oman:28.9, yard:30.4, close:32.0, end:36};
-const DUR=B.end, W=1080, H=1920;
-const q=new URLSearchParams(location.search);
-const $=s=>document.querySelector(s), NS='http://www.w3.org/2000/svg';
+const B=window.B, DUR=B.end, W=1080, H=1920, q=new URLSearchParams(location.search);
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)], NS='http://www.w3.org/2000/svg';
 const smooth=x=>x<=0?0:x>=1?1:x*x*(3-2*x), clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
-function fit(){const s=Math.min(innerWidth/W,innerHeight/H);$('#stage').style.transform=`translate(-50%,-50%) scale(${s})`;}
-addEventListener('resize',fit);fit();
-const LOGO=q.get('logo')||'';if(LOGO){const i=$('#logoImg');i.src=LOGO;i.style.display='block';$('#logo .lt').style.display='none';}
+const hash=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x);};   // deterministic "random"
+function fit(){const s=Math.min(innerWidth/W,innerHeight/H);$('#stage').style.transform=`translate(-50%,-50%) scale(${s})`;}addEventListener('resize',fit);fit();
+const LOGO=q.get('logo')||'';if(LOGO)$$('.limg').forEach(i=>{i.src=LOGO;i.style.display='block';i.nextElementSibling.style.display='none';});
 
 /* ---------- text ---------- */
 function line(id,text,cls,top){const d=document.createElement('div');d.className='line '+cls;d.id=id;d.style.top=top+'px';
-  d.innerHTML=text.split('|').map(r=>r.split(' ').map(w=>`<span class="w">${w}</span>`).join(' ')).join('<br>');$('#txt').appendChild(d);return d;}
-line('t1','شفت هالكمية|من السيارات؟','big light',250);
-line('t2','كيف وصلت|من أمريكا إلى عُمان؟','mid',230);
-line('t3','فريق يتابع|ويعمل بصمت','big',230);
-line('t4','يحسب السيارة','mid',150);
-line('t5','ويشحن السيارة','big',230);
-line('t6','موجود عشان يساعدك|من أمريكا لين عُمان','mid light',1000);
-line('t7','اختيار السيارة|وشرائها من المزادات','mid',230);
-line('t8','إجراءات الشحن','big',190);
-line('t9','أراضي السلطنة','big',230);
-line('t10','ساحتنا في عُمان','mid',300);
-line('t11','سيارتك من المزاد،|بين إيدينك','mid light',1000);
-line('t12','@sya_cars','small light',1290).style.direction='ltr';
+  d.innerHTML=text.split('|').map(r=>r.split(' ').map(w=>w.startsWith('*')?`<span class="w acc">${w.slice(1)}</span>`:`<span class="w">${w}</span>`).join(' ')).join('<br>');$('#txt').appendChild(d);return d;}
+line('t1','شفت *هالكمية|من السيارات؟','xl',230).style.fontSize='128px';
+line('t2','كيف وصلت|من *أمريكا إلى *عُمان؟','l',220).style.fontSize='94px';
+line('t3','فريق يتابع|ويعمل *بصمت','l',220);
+line('t4','*يحسب السيارة','l',260);
+line('t5','*ويشحن السيارة','l',300);
+line('t6','موجود عشان *يساعدك','m',1420).style.fontSize='82px';
+line('t6b','من أمريكا لين عُمان','s',1580);
+line('t7','اختيار السيارة|وشرائها من *المزادات','m',230);
+line('t8','إجراءات *الشحن','l',220);
+line('t8b','شهر إلى شهرين','s',390);
+line('t9','أراضي *السلطنة','l',220);
+line('t10','ساحتنا في *عُمان','m',300);
+line('t11','سيارتك من المزاد،|*بين إيدينك','m',1400);
+line('t12','@sya_cars','s',1660).style.direction='ltr';
+
 const tl=gsap.timeline({paused:true});
-function say(t,sel,{stagger=.1,dir=1}={}){const el=$(sel);tl.set(el,{opacity:1},t);
-  tl.fromTo(el.querySelectorAll('.w'),{opacity:0,x:60*dir,filter:'blur(10px)'},{opacity:1,x:0,filter:'blur(0px)',duration:.4,ease:'power3.out',stagger,immediateRender:false},t);}
-function unsay(t,sel){tl.to(sel,{opacity:0,y:-40,filter:'blur(10px)',duration:.3,ease:'power2.in'},t);tl.set(sel,{y:0,filter:'blur(0px)'},t+.31);}
+/* signature move: words FLY in from depth (scale + blur), RTL order */
+function say(t,sel,{stagger=.08}={}){const el=$(sel);tl.set(el,{opacity:1},t);
+  tl.fromTo(el.querySelectorAll('.w'),{opacity:0,scale:2.6,z:0,filter:'blur(18px)',y:40},{opacity:1,scale:1,filter:'blur(0px)',y:0,duration:.42,ease:'expo.out',stagger,immediateRender:false},t);}
+function unsay(t,sel){tl.to(sel,{opacity:0,scale:1.25,filter:'blur(16px)',duration:.25,ease:'power2.in'},t);tl.set(sel,{scale:1,filter:'blur(0px)'},t+.26);}
+/* scene transitions */
+const showSc=(t,id)=>tl.set(id,{className:'sc on'},t), hideSc=(t,id)=>tl.set(id,{className:'sc'},t);
+function push(t,from,to){tl.to(from,{scale:2.6,opacity:0,filter:'blur(24px)',duration:.32,ease:'power3.in'},t);hideSc(t+.32,from);tl.set(from,{scale:1,opacity:1,filter:'blur(0px)'},t+.33);
+  showSc(t+.2,to);tl.fromTo(to,{scale:.55,opacity:0,filter:'blur(24px)'},{scale:1,opacity:1,filter:'blur(0px)',duration:.5,ease:'expo.out',immediateRender:false},t+.2);}
+function whip(t,from,to,dir=1){tl.to(from,{x:-700*dir,filter:'blur(30px)',duration:.24,ease:'power3.in'},t);hideSc(t+.24,from);tl.set(from,{x:0,filter:'blur(0px)'},t+.25);
+  showSc(t+.18,to);tl.fromTo(to,{x:700*dir,filter:'blur(30px)'},{x:0,filter:'blur(0px)',duration:.42,ease:'expo.out',immediateRender:false},t+.18);
+  STREAK.push([t-.05,t+.45,dir]);}
+const flash=(t,o=.8)=>tl.fromTo('#flash',{opacity:o},{opacity:0,duration:.4,ease:'power2.out',immediateRender:false},t);
+const shake=(t,a=22)=>tl.fromTo('#stage',{'--sh':0},{'--sh':1,duration:.4,ease:'none',immediateRender:false,onUpdate:function(){SHAKE=[t,a];}},t);
+let SHAKE=null;const SHAKES=[];const STREAK=[];
+const ringBurst=(t,sel,s=2.6)=>tl.fromTo(sel,{opacity:1,scale:.6},{opacity:0,scale:s,duration:.8,ease:'expo.out',immediateRender:false},t);
 
-/* ---------- world motion: speed profile -> distance -> strips + wheels ---------- */
-const VK=[[0,0],[B.ask,80],[B.team,60],[B.calc,0],[B.ship,0],[B.ship+.3,460],[B.brand,460],[B.auction,90],[B.auction+2,10],[B.sea,0],[B.oman,180],[B.yard,30],[B.close,0],[DUR,0]];
-const vAt=t=>{for(let i=1;i<VK.length;i++){if(t<=VK[i][0]){const[a,va]=VK[i-1],[b,vb]=VK[i];return va+(vb-va)*(t-a)/(b-a);}}return 0;};
-const DT=1/120,DA=[0];for(let i=1;i<=(DUR+1)/DT;i++)DA[i]=DA[i-1]+vAt(i*DT)*DT;
-const D=t=>{const i=clamp(t/DT,0,DA.length-2),k=Math.floor(i);return DA[k]+(DA[k+1]-DA[k])*(i-k);};
-/* each strip is shown in windows; inside a window it scrolls from `base` by distance * f */
-const WIN=[{el:'#sUsa',t0:B.ask,t1:B.ship,base:300,f:1},{el:'#sRoad',t0:B.ship,t1:B.brand,base:0,f:1.3},{el:'#sUsa',t0:B.auction,t1:B.sea,base:1500,f:1},
-  {el:'#sOman',t0:B.oman,t1:B.close,base:200,f:1}];
-/* camera: [t, zoom, cx, cy]; identity = (1,540,1400) */
-const CAMK=[[0,1,540,1400],[B.ask,1.08,540,1400],[B.team,1,540,1400],[B.team+4.6,1.16,560,1350],[B.calc,1,540,1400],[B.auction,1,540,1400],
-  [B.auction+2.2,1.12,600,1330],[B.sea,1,540,1400],[B.oman,1,540,1400],[B.yard,1.04,540,1380],[DUR,1,540,1400]];
-function camAt(t){for(let i=1;i<CAMK.length;i++){if(t<=CAMK[i][0]){const A=CAMK[i-1],Bk=CAMK[i],u=smooth((t-A[0])/(Bk[0]-A[0]));return[A[1]+(Bk[1]-A[1])*u,A[2]+(Bk[2]-A[2])*u,A[3]+(Bk[3]-A[3])*u];}}const L=CAMK.at(-1);return[L[1],L[2],L[3]];}
-
-/* ---------- map (fast voyage) ---------- */
-const M=window.MAPDATA, mapCam=$('#mapCam');
-function S(tag,a,p){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e;}
-S('path',{d:M.land,fill:'#e6d3a8',stroke:'#fbf8ef','stroke-width':3,'stroke-linejoin':'round'},mapCam);
-S('path',{d:M.usa,fill:'#a9c4e0',stroke:'#fbf8ef','stroke-width':3},mapCam);
-S('path',{d:M.oman,fill:'#c8102e',stroke:'#fbf8ef','stroke-width':3},mapCam);
-const rp=M.route;let rd='M'+rp[0].join(' ');for(let i=1;i<rp.length;i++){const a=rp[i-1],b=rp[i];rd+=` Q${a[0]} ${a[1]} ${(a[0]+b[0])/2} ${(a[1]+b[1])/2}`;}rd+=` L${rp.at(-1).join(' ')}`;
-S('path',{d:rd,fill:'none',stroke:'rgba(29,36,51,.25)','stroke-width':8,'stroke-dasharray':'2 22','stroke-linecap':'round'},mapCam);
-const route=S('path',{d:rd,fill:'none',stroke:'#c8102e','stroke-width':12,'stroke-linecap':'round'},mapCam);
-const RL=route.getTotalLength();route.setAttribute('stroke-dasharray',RL);
-S('circle',{cx:rp[0][0],cy:rp[0][1],r:22,fill:'#1f3b78',stroke:'#fbf8ef','stroke-width':6},mapCam);
-const pinB=S('circle',{cx:rp.at(-1)[0],cy:rp.at(-1)[1],r:0,fill:'#1e8a3c',stroke:'#fbf8ef','stroke-width':6},mapCam);
-const ship=S('image',{href:'assets/ship.png',width:210,height:110,x:-105,y:-95},mapCam);
-const lab=(txt,x,y,fs,col)=>{const e=S('text',{x,y,'font-family':'Lalezar','font-size':fs,fill:col,'text-anchor':'middle',stroke:'#fbf8ef','stroke-width':10,'paint-order':'stroke'},mapCam);e.textContent=txt;return e;};
-lab('أمريكا',rp[0][0]-150,rp[0][1]-80,96,'#1f3b78');const labOman=lab('عُمان',rp.at(-1)[0]+60,rp.at(-1)[1]-110,110,'#c8102e');
-const dayT=S('text',{'font-family':'Lalezar',fill:'#1d2433','text-anchor':'middle',stroke:'#fbf8ef','paint-order':'stroke'},mapCam);
-function renderMap(t){const T0=B.sea+.25,T1=B.oman-.5,qq=smooth((t-T0)/(T1-T0));route.setAttribute('stroke-dashoffset',RL*(1-qq));
-  const pt=route.getPointAtLength(RL*qq),pt2=route.getPointAtLength(Math.min(RL,RL*qq+4));const ang=Math.atan2(pt2.y-pt.y,pt2.x-pt.x)*57.3,fl=Math.abs(ang)>90;
-  ship.setAttribute('transform',`translate(${pt.x} ${pt.y}) rotate(${fl?ang+180:ang}) scale(${fl?-1:1} 1)`);
-  /* camera: fly the whole voyage wide (fast), settle on Arabia */
-  const z=.55+.35*smooth((t-T1+.6)/.8), FX=(48-M.lon0)*M.K, FY=(M.lat0-24)*M.K, mid=[(rp[0][0]+FX)/2,(rp[0][1]+FY)/2];
-  const u=smooth((t-T0)/(T1-T0)); const cx=mid[0]+(FX-mid[0])*u*u, cy=mid[1]+(FY-mid[1])*u*u;
-  mapCam.setAttribute('transform',`translate(540 1060) scale(${z}) translate(${-cx} ${-cy})`);
-  const pin=smooth((t-T1+.1)/.4);pinB.setAttribute('r',26*Math.min(1.15,pin*1.15));labOman.setAttribute('opacity',pin);
-  dayT.textContent='شهر إلى شهرين';dayT.setAttribute('x',cx);dayT.setAttribute('y',cy+520/z);dayT.setAttribute('font-size',110/z);dayT.setAttribute('stroke-width',12/z);
-  dayT.setAttribute('opacity',smooth((t-T0-.4)/.3));}
-
-/* ---------- transitions ---------- */
-function whip(t,from,to,dir=1){tl.to(from,{x:-220*dir,filter:'blur(22px)',duration:.22,ease:'power2.in'},t);tl.set(from,{className:'view off',x:0,filter:'blur(0px)'},t+.22);
-  tl.set(to,{className:'view'},t+.22);tl.fromTo(to,{x:220*dir,filter:'blur(22px)'},{x:0,filter:'blur(0px)',duration:.36,ease:'power3.out',immediateRender:false},t+.22);}
-const show=(t,el,on)=>tl.set(el,{className:on?'strip':'strip off'},t);
-function shake(t,amp=16){tl.fromTo('#world',{y:0},{y:amp,duration:.05,yoyo:true,repeat:3,ease:'none',immediateRender:false},t);}
-const ws=(t,sel,on)=>tl.set(sel,{className:on?'':'off'},t);
-
-/* 1. HOOK — the yard (your footage), push in */
-tl.fromTo('#yardv',{scale:1.18},{scale:1.02,duration:B.ask,ease:'sine.out'},0);
-say(.6,'#t1',{stagger:.12});
-/* 2. ASK — rewind from the yard back to the US auction lot */
-unsay(B.ask-.25,'#t1');
-tl.set('#rew',{opacity:1},B.ask);tl.to('#rew',{opacity:0,duration:.12,repeat:3,yoyo:true},B.ask);tl.set('#rew',{opacity:0},B.ask+.55);
-tl.set('#scan',{opacity:1},B.ask);tl.set('#scan',{opacity:0},B.ask+.7);
-tl.to('#yardv',{x:520,filter:'blur(26px) saturate(.4)',duration:.45,ease:'power2.in'},B.ask+.1);
-tl.set('#yardv',{className:'view off'},B.ask+.55);tl.set('#side',{className:'view'},B.ask+.55);
-tl.fromTo('#side',{x:-260,filter:'blur(22px) saturate(.4)'},{x:0,filter:'blur(0px) saturate(1)',duration:.45,ease:'power3.out',immediateRender:false},B.ask+.55);
-say(B.ask+.9,'#t2');unsay(B.team-.3,'#t2');
-/* 3. TEAM — camera leans in on the car */
-say(B.team+.3,'#t3',{stagger:.14});unsay(B.calc-.25,'#t3');
-/* 4. CALC — the receipt prints, one check per beat */
-tl.fromTo('#receipt',{opacity:1,y:1500,rotation:6},{y:0,rotation:-1.5,duration:.45,ease:'power3.out',immediateRender:false},B.calc);
-tl.to('#receipt .row',{opacity:1,duration:.12,stagger:.22},B.calc+.35);
-/* 5. SHIP — receipt flies off, highway, the car rides the carrier */
-tl.to('#receipt',{y:-1600,rotation:-8,duration:.35,ease:'power3.in'},B.ship-.15);
-tl.to('#world',{x:-300,filter:'blur(18px)',duration:.18,ease:'power2.in'},B.ship);
-show(B.ship+.18,'#sUsa',false);show(B.ship+.18,'#sRoad',true);ws(B.ship+.18,'#truck',true);
-tl.set('#ground',{background:'#4a4f57'},B.ship+.18);tl.set('#hero',{x:110,y:-78},B.ship+.18);
-tl.fromTo('#world',{x:300,filter:'blur(18px)'},{x:0,filter:'blur(0px)',duration:.3,ease:'power3.out',immediateRender:false},B.ship+.18);
-say(B.ship+.3,'#t5');unsay(B.brand-.1,'#t5');
-/* 6. BRAND — black paper slams across, the logo lands */
-tl.to('#wipe',{x:0,duration:.38,ease:'power3.out'},B.brand);
-tl.set('#brand',{opacity:1,top:300},B.brand+.4);
-tl.fromTo('#logo',{scale:2.6,rotation:-25},{scale:1,rotation:0,duration:.3,ease:'power4.in',immediateRender:false},B.brand+.4);
-tl.fromTo('#flash',{opacity:.7},{opacity:0,duration:.35,immediateRender:false},B.brand+.7);
-tl.to('#logo',{scale:1.05,duration:1.6,yoyo:true,repeat:2,ease:'sine.inOut'},B.brand+.8);
-say(B.brand+1.2,'#t6',{stagger:.12});
-unsay(B.auction-.4,'#t6');tl.to('#brand',{opacity:0,scale:.6,duration:.3,ease:'power2.in'},B.auction-.4);tl.set('#brand',{scale:1},B.auction);
-/* 7. AUCTION — back at the lot, the gavel falls on "المزادات" */
-ws(B.auction,'#truck',false);show(B.auction,'#sRoad',false);show(B.auction,'#sUsa',true);
-tl.set('#ground',{background:'#cdbf9e'},B.auction);tl.set('#hero',{x:0,y:0},B.auction);
-tl.to('#wipe',{x:-1450,duration:.4,ease:'power3.in'},B.auction-.2);
-say(B.auction+.2,'#t7');
-tl.fromTo('#gavel',{opacity:0,rotation:-55,y:-80},{opacity:1,rotation:-55,y:0,duration:.35,ease:'power2.out',immediateRender:false},B.auction+1.0);
-tl.to('#gavel',{rotation:8,duration:.2,ease:'power4.in'},B.auction+2.15);shake(B.auction+2.35);
-tl.to('#gavel',{rotation:-20,duration:.4,ease:'power2.out'},B.auction+2.45);
-tl.to('#gavel',{opacity:0,y:-120,duration:.3,ease:'power2.in'},B.sea-.4);unsay(B.sea-.3,'#t7');
-/* 8. SEA — whip into the map, fast voyage */
-whip(B.sea,'#side','#mapv');
-say(B.sea+.4,'#t8');unsay(B.oman-.25,'#t8');
-/* 9. OMAN — whip into the Omani port, the car rolls in */
-whip(B.oman,'#mapv','#side');
-show(B.oman,'#sUsa',false);show(B.oman,'#sOman',true);tl.set('#ground',{background:'#d9c39a'},B.oman);
-tl.set('#tint',{background:'linear-gradient(#f3cf9a 0%,rgba(243,207,154,0) 55%)'},B.oman);
-say(B.oman+.25,'#t9');unsay(B.yard-.2,'#t9');
-/* 10. YARD — your footage again, framed in paper */
-say(B.yard+.1,'#t10');
-tl.fromTo('#frame',{opacity:0,y:120,rotation:6,scale:.8},{opacity:1,y:0,rotation:-2,scale:1,duration:.5,ease:'back.out(1.6)',immediateRender:false},B.yard+.2);
-tl.to('#frame',{opacity:0,y:-100,duration:.3,ease:'power2.in'},B.close-.2);unsay(B.close-.2,'#t10');
-/* 11. CLOSE — logo + handle */
-tl.to('#wipe',{x:0,duration:.4,ease:'power3.out'},B.close);
-tl.set('#brand',{opacity:1,top:330},B.close+.35);
-tl.fromTo('#logo',{scale:2.6,rotation:-25},{scale:1,rotation:0,duration:.3,ease:'power4.in',immediateRender:false},B.close+.35);
-tl.fromTo('#flash',{opacity:.7},{opacity:0,duration:.35,immediateRender:false},B.close+.65);
-say(B.close+.9,'#t11',{stagger:.1});say(B.close+1.8,'#t12');
+/* ---------- 1 HOOK: dozens of cars fly into a field ---------- */
+const plane=$('#plane'),FIELD=[];const cols=['#gRed','#gBody','#gBody','#gBody'];
+for(let r=0;r<9;r++)for(let c=0;c<6;c++){const i=r*6+c,el=document.createElement('div');el.className='fc';
+  el.innerHTML=`<svg viewBox="0 0 900 300" width="300" height="100"><use href="#car" style="--body:url(${hash(i)<.18?'#gRed':'#gBody'})"/></svg>`;
+  const x=110+c*360+(r%2)*170-60, y=r*250;el.style.left=x+'px';el.style.top=y+'px';plane.appendChild(el);FIELD.push({el,d:hash(i+9)*1.6+r*.12});}
+say(.5,'#t1',{stagger:.12});
+/* ---------- 2 ASK: rewind glitch -> dark map with the flight arc ---------- */
+unsay(B.ask-.2,'#t1');
+tl.set('#scan',{opacity:1},B.ask);tl.set('#scan',{opacity:0},B.ask+.8);
+tl.set('#rew',{opacity:1},B.ask);tl.to('#rew',{opacity:0,duration:.1,repeat:3,yoyo:true},B.ask);tl.set('#rew',{opacity:0},B.ask+.5);
+tl.to('#s1',{x:700,filter:'blur(28px) hue-rotate(90deg)',duration:.4,ease:'power2.in'},B.ask);hideSc(B.ask+.4,'#s1');
+showSc(B.ask+.3,'#smap');tl.fromTo('#smap',{x:-700,filter:'blur(28px)'},{x:0,filter:'blur(0px)',duration:.5,ease:'expo.out',immediateRender:false},B.ask+.3);
+say(B.ask+.8,'#t2');unsay(B.team-.3,'#t2');
+/* ---------- 3 TEAM: glass tracking card ---------- */
+push(B.team-.2,'#smap','#scard');
+tl.fromTo('#cardIn',{rotationY:-35,rotationX:12,y:200},{rotationY:0,rotationX:0,y:0,duration:.9,ease:'expo.out',immediateRender:false},B.team);
+say(B.team+.3,'#t3',{stagger:.1});
+['#k1','#k2','#k3','#k4'].forEach((k,i)=>tl.set(k,{className:'st done'},B.team+1.2+i*.8));
+tl.fromTo('#scanl',{x:0},{x:860,duration:1.4,ease:'sine.inOut',repeat:2,yoyo:true,immediateRender:false},B.team+.6);
+unsay(B.calc-.2,'#t3');
+/* ---------- 4 CALC: card flips to the cost breakdown ---------- */
+tl.to('#cardIn',{rotationY:180,duration:.55,ease:'power3.inOut'},B.calc-.1);
+say(B.calc+.15,'#t4');
+$$('.bar u span').forEach((s,i)=>tl.fromTo(s,{width:'0%'},{width:(60+hash(i+3)*38)+'%',duration:.5,ease:'expo.out',immediateRender:false},B.calc+.35+i*.15));
+unsay(B.ship-.15,'#t4');
+/* ---------- 5 SHIP ---------- */
+whip(B.ship-.1,'#scard','#sship',1);
+const boxes=$('#boxes');const bc=['#ff1f3d','#e9edf2','#5f7590','#ff1f3d','#2a3442','#e9edf2'];
+for(let r=0;r<3;r++)for(let c=0;c<9;c++){const e=document.createElementNS(NS,'rect');e.setAttribute('x',90+c*108);e.setAttribute('y',190-r*60);e.setAttribute('width',100);e.setAttribute('height',56);
+  e.setAttribute('fill',bc[(r*3+c*5)%6]);e.setAttribute('stroke','rgba(0,0,0,.4)');boxes.appendChild(e);}
+say(B.ship+.2,'#t5');unsay(B.brand-.1,'#t5');
+/* ---------- 6 BRAND: the drop ---------- */
+push(B.brand-.15,'#sship','#sbrand');
+flash(B.brand,.9);
+tl.fromTo('#logo',{scale:3.4,filter:'blur(30px)',rotation:-20},{scale:1,filter:'blur(0px)',rotation:0,duration:.45,ease:'expo.out',immediateRender:false},B.brand);
+ringBurst(B.brand+.05,'#ring1',2.8);ringBurst(B.brand+.2,'#ring2',2.2);
+tl.fromTo('#logo',{'--sx':'-200px'},{'--sx':'760px',duration:1,ease:'power2.inOut',immediateRender:false},B.brand+.8);
+tl.to('#logo',{y:-260,scale:.82,duration:.8,ease:'expo.inOut'},B.brand+1.0);
+say(B.brand+1.4,'#t6');say(B.brand+2.3,'#t6b',{stagger:.05});
+tl.fromTo('#logo',{'--sx':'-200px'},{'--sx':'760px',duration:1,ease:'power2.inOut',immediateRender:false},B.brand+3.6);
+unsay(B.auction-.3,'#t6');unsay(B.auction-.3,'#t6b');
+/* ---------- 7 AUCTION: spotlight, gavel, SOLD ---------- */
+push(B.auction-.2,'#sbrand','#sauc');tl.set('#logo',{y:0,scale:1},B.auction+.2);
+tl.fromTo('#acar',{x:-1100},{x:0,duration:.8,ease:'expo.out',immediateRender:false},B.auction);
+say(B.auction+.3,'#t7');
+tl.fromTo('#gavel',{opacity:0,rotation:-60,y:-120},{opacity:1,rotation:-60,y:0,duration:.4,ease:'power2.out',immediateRender:false},B.gavel-1.1);
+tl.to('#gavel',{rotation:10,duration:.16,ease:'power4.in'},B.gavel-.16);
+flash(B.gavel,.7);ringBurst(B.gavel,'#ring3',3);SHAKES.push([B.gavel,26]);
+tl.to('#gavel',{rotation:-25,duration:.3,ease:'power2.out'},B.gavel+.05);tl.to('#gavel',{opacity:0,duration:.3},B.sea-.4);
+tl.fromTo('#sold',{opacity:0,scale:2.6},{opacity:1,scale:1,duration:.3,ease:'expo.out',immediateRender:false},B.gavel+.02);
+unsay(B.sea-.25,'#t7');tl.to('#sold',{opacity:0,duration:.2},B.sea-.25);
+/* ---------- 8 SEA: map voyage ---------- */
+whip(B.sea-.1,'#sauc','#smap',1);
+say(B.sea+.25,'#t8');say(B.sea+.7,'#t8b',{stagger:.04});unsay(B.oman-.2,'#t8');unsay(B.oman-.2,'#t8b');
+/* ---------- 9 OMAN: pin drops ---------- */
+say(B.oman+.15,'#t9');flash(B.pin+.05,.35);SHAKES.push([B.pin+.05,14]);
+unsay(B.yard-.2,'#t9');
+/* ---------- 10 YARD ---------- */
+push(B.yard-.15,'#smap','#syard');
+tl.fromTo('#frame',{rotationY:30,rotationX:10,y:300},{rotationY:0,rotationX:0,y:0,duration:.8,ease:'expo.out',immediateRender:false},B.yard);
+say(B.yard+.2,'#t10');unsay(B.close-.2,'#t10');
+/* ---------- 11 CLOSE ---------- */
+push(B.close-.15,'#syard','#sbrand');tl.set('#logo',{y:-200,scale:1},B.close);
+flash(B.close+.35,.9);
+tl.fromTo('#logo',{scale:3.4,filter:'blur(30px)',rotation:20},{scale:1,filter:'blur(0px)',rotation:0,duration:.45,ease:'expo.out',immediateRender:false},B.close+.35);
+ringBurst(B.close+.4,'#ring1',2.8);ringBurst(B.close+.55,'#ring2',2.2);
+tl.fromTo('#logo',{'--sx':'-200px'},{'--sx':'760px',duration:1,ease:'power2.inOut',immediateRender:false},B.close+1.2);
+say(B.close+.9,'#t11',{stagger:.07});say(B.close+1.9,'#t12',{stagger:.02});
 tl.to({},{duration:.01},DUR);
 
-/* ---------- render: pure function of time ---------- */
-const hero=$('#hero'),w1=$('#w1'),w2=$('#w2'),truck=$('#truck'),world=$('#world'),yph=$('#yardPh img');
-function render(){const t=tl.time(),d=D(t);
-  for(const w of WIN){if(t>=w.t0&&t<w.t1)$(w.el).style.transform=`translateX(${-Math.min(2520,w.base+(d-D(w.t0))*w.f)}px)`;}
-  const rot=d/70*57.3;w1.style.transform=w2.style.transform=`rotate(${-rot}deg)`;
-  const v=vAt(t);hero.style.translate=`0 ${Math.sin(t*11)*(v>5?2.2:.6)}px`;hero.style.rotate=`${Math.sin(t*3.3)*.3+(v>200?-.6:0)}deg`;
-  truck.style.left=`${-60+Math.sin(t*2)*2}px`;truck.style.translate=`0 ${Math.sin(t*11)*2}px`;
-  const[z,cx,cy]=camAt(t);world.style.transform=`translate(${540-cx}px,${1400-cy}px) scale(${z*(1+Math.sin(t*.9)*.005)})`;
-  yph.style.transform=`translateX(${t*40}px)`;
+/* ---------- map (dark) ---------- */
+const M=window.MAPDATA,mapCam=$('#mapCam');
+function S(tag,a,p){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e;}
+S('path',{d:M.land,fill:'#16181c',stroke:'#2c3139','stroke-width':3},mapCam);
+S('path',{d:M.usa,fill:'#1f2a38',stroke:'#5f7590','stroke-width':4},mapCam);
+const omanP=S('path',{d:M.oman,fill:'#3a0a12',stroke:'#ff1f3d','stroke-width':4,filter:'url(#glow)'},mapCam);
+const rp=M.route;let rd='M'+rp[0].join(' ');for(let i=1;i<rp.length;i++){const a=rp[i-1],b=rp[i];rd+=` Q${a[0]} ${a[1]} ${(a[0]+b[0])/2} ${(a[1]+b[1])/2}`;}rd+=` L${rp.at(-1).join(' ')}`;
+const route=S('path',{d:rd,fill:'none',stroke:'#ff1f3d','stroke-width':10,'stroke-linecap':'round',filter:'url(#glow)'},mapCam);const RL=route.getTotalLength();route.setAttribute('stroke-dasharray',RL);
+/* the "how did they get here" arc: USA -> Oman, high curve */
+const P0=rp[0],P1=rp.at(-1),ctl=[(P0[0]+P1[0])/2,Math.min(P0[1],P1[1])-900];
+const arc=S('path',{d:`M${P0[0]} ${P0[1]} Q${ctl[0]} ${ctl[1]} ${P1[0]} ${P1[1]}`,fill:'none',stroke:'#fff','stroke-width':8,'stroke-dasharray':'6 26','stroke-linecap':'round'},mapCam);
+const AL=arc.getTotalLength();
+const dotA=S('circle',{r:18,fill:'#fff',filter:'url(#glow)'},mapCam);
+S('circle',{cx:P0[0],cy:P0[1],r:20,fill:'#9ab8e0',filter:'url(#glow)'},mapCam);
+const pin=S('circle',{cx:P1[0],cy:P1[1],r:0,fill:'#ff1f3d',filter:'url(#glow)'},mapCam);
+const pinRing=S('circle',{cx:P1[0],cy:P1[1],r:0,fill:'none',stroke:'#ff1f3d','stroke-width':6},mapCam);
+const shipDot=S('circle',{r:16,fill:'#fff',filter:'url(#glow)'},mapCam);
+const lab=(txt,x,y,fs,col)=>{const e=S('text',{x,y,'font-family':'Alexandria','font-weight':900,'font-size':fs,fill:col,'text-anchor':'middle'},mapCam);e.textContent=txt;return e;};
+const lU=lab('أمريكا',P0[0]-120,P0[1]+150,100,'#9ab8e0'),lO=lab('عُمان',P1[0]+40,P1[1]+170,110,'#ff1f3d');
+function renderMap(t){
+  let z,cx,cy;
+  if(t<B.team){ /* ASK: wide, arc draws */
+    const u=smooth((t-B.ask-.5)/2.6);arc.setAttribute('stroke-dashoffset',0);arc.style.opacity=1;arc.setAttribute('stroke-dasharray',`${AL*u} ${AL}`);
+    const p=arc.getPointAtLength(AL*u);dotA.setAttribute('cx',p.x);dotA.setAttribute('cy',p.y);dotA.style.opacity=u>0&&u<1?1:0;
+    route.style.opacity=0;shipDot.style.opacity=0;z=.3+.03*smooth((t-B.ask)/4.6);cx=(P0[0]+P1[0])/2;cy=(P0[1]+P1[1])/2-150;lU.style.opacity=lO.style.opacity=1;}
+  else{ /* SEA + OMAN */
+    arc.style.opacity=0;dotA.style.opacity=0;route.style.opacity=1;
+    const T0=B.sea+.2,T1=B.oman-.15,u=smooth((t-T0)/(T1-T0));route.setAttribute('stroke-dashoffset',RL*(1-u));
+    const p=route.getPointAtLength(RL*u);shipDot.setAttribute('cx',p.x);shipDot.setAttribute('cy',p.y);shipDot.style.opacity=u<1?1:0;
+    const zo=smooth((t-B.oman)/.9);z=.42+(.42*0+1.25-.42)*zo;cx=p.x+(P1[0]-p.x)*zo;cy=p.y+(P1[1]+80-p.y)*zo;
+    lU.style.opacity=1-zo;lO.style.opacity=smooth((t-B.pin)/.3);}
+  const pk=smooth((t-B.pin)/.25);pin.setAttribute('r',22*pk);pinRing.setAttribute('r',22+140*smooth((t-B.pin)/.8));pinRing.style.opacity=t>B.pin?1-smooth((t-B.pin)/.8):0;
+  omanP.setAttribute('fill',t>B.pin?'#7a0a1a':'#3a0a12');
+  mapCam.setAttribute('transform',`translate(540 1000) scale(${z*(1+Math.sin(t*.7)*.01)}) translate(${-cx} ${-cy})`);}
+
+/* ---------- per-frame render (pure function of t) ---------- */
+const stk=$('#streaks');for(let i=0;i<26;i++){const d=document.createElement('div');d.className='stk';stk.appendChild(d);}
+const sks=[...stk.children];
+function render(){const t=tl.time();
+  $('#b1').style.transform=`translate(${300+Math.sin(t*.35)*260}px,${200+Math.cos(t*.27)*300}px)`;
+  $('#b2').style.transform=`translate(${-100+Math.cos(t*.31)*240}px,${900+Math.sin(t*.22)*260}px)`;
+  const f=Math.floor(t*24);$('#grain').style.transform=`translate(${(hash(f)*60-30)|0}px,${(hash(f+1)*60-30)|0}px)`;
+  /* hook field: cars drop in from depth with stagger, camera dollies forward */
+  if(t<B.ask+.6){for(const c of FIELD){const u=smooth((t-c.d*.6)/.7);c.el.style.transform=`translateZ(${(1-u)*900}px)`;c.el.style.opacity=u;}
+    $('#plane').style.transform=`rotateX(62deg) translateY(${-t*90}px)`;}
+  /* speed streaks during whips + ship scene */
+  let sOn=0,dir=1;for(const s of STREAK){if(t>s[0]&&t<s[1]){sOn=Math.sin(Math.PI*(t-s[0])/(s[1]-s[0]));dir=s[2];}}
+  if(t>B.ship&&t<B.brand)sOn=Math.max(sOn,.8);
+  sks.forEach((e,i)=>{const y=hash(i)*1920,len=300+hash(i+50)*700,sp=2400+hash(i+90)*2600,x=((t*sp+hash(i+7)*3000)%3200)-1000;
+    e.style.cssText=`top:${y}px;width:${len}px;left:${dir>0?1080-x:x-len}px;opacity:${sOn*(.25+hash(i+3)*.6)}`;});
+  /* ship rides the swell, moving left */
+  if(t>B.ship-.3&&t<B.brand+.3){const u=(t-B.ship);$('#ship').style.left=`${200-u*260}px`;$('#ship').style.transform=`rotate(${Math.sin(t*2.2)*1.2}deg) translateY(${Math.sin(t*1.7)*10}px)`;}
+  /* auction car wheels spin while it rolls in */
+  /* camera shake */
+  let sx=0,sy=0;for(const[s,a]of SHAKES){const k=t-s;if(k>0&&k<.45){const e=(1-k/.45);sx+=Math.sin(k*90)*a*e;sy+=Math.cos(k*77)*a*e;}}
+  $('#txt').style.transform=$('#sauc').style.translate=`${sx}px ${sy}px`;$('#smap').style.translate=`${sx}px ${sy}px`;
   renderMap(t);}
 gsap.ticker.add(render);
 
@@ -281,26 +347,27 @@ function syncClips(t,playing){for(const c of CLIPS){const v=c.el,vt=clipTime(c,t
 function seekClips(t){return Promise.all(CLIPS.map(c=>new Promise(res=>{const v=c.el,vt=clipTime(c,t);try{v.pause();}catch(e){}if(vt===null)return res();
   const fin=()=>requestAnimationFrame(()=>requestAnimationFrame(res));if(Math.abs(v.currentTime-vt)<1/240&&v.readyState>=2)return fin();
   const to=setTimeout(res,4000);v.addEventListener('seeked',function h(){v.removeEventListener('seeked',h);clearTimeout(to);fin();});v.currentTime=vt;})));}
-/* footage: ?yard=assets/yard.mp4 (opening, full bleed) and ?yard2=... (closing frame; defaults to the same file) */
-const Y1=q.get('yard')||'',Y2=q.get('yard2')||Y1,Y2IN=+(q.get('yard2in')||3);
-if(Y1){const v=$('#yard1');v.src=Y1;$('#yardPh').style.display='none';clip(v,{at:0,in:+(q.get('yardin')||0),hold:true});}
-if(Y2){const v=$('#yard2');v.src=Y2;$('#yardPh2').style.display='none';clip(v,{at:B.yard+.2,in:Y2IN,hold:true});}
+/* ?yard=assets/yard.mp4 -> opening (behind the text, dimmed) and the framed shot near the end */
+const Y1=q.get('yard')||'',Y2=q.get('yard2')||Y1;
+if(Y1){$('#yard1').src=Y1;clip($('#yard1'),{at:0,in:+(q.get('yardin')||0),hold:true});tl.set('#yardv',{opacity:1},0);tl.set('#field',{opacity:.0},0);
+  const sh=document.createElement('div');sh.style.cssText='position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.7),rgba(0,0,0,.1) 45%,rgba(0,0,0,.5))';$('#yardv').appendChild(sh);}
+if(Y2){$('#yard2').src=Y2;$('#framePh').style.display='none';clip($('#yard2'),{at:B.yard,in:+(q.get('yard2in')||3),hold:true});}
 gsap.ticker.add(()=>{if(CLIPS.length)syncClips(tl.time(),!tl.paused());});
 
-/* ---------- playback ---------- */
+/* ---------- playback: autoplay + loop, ?debug=1 scrub, ?clean=1 export ---------- */
 const vo=$('#vo');if(q.has('novo'))vo.removeAttribute('src');const hasVO=!!vo.getAttribute('src');let audioOn=false;
 function start(){tl.play(0);if(hasVO){vo.currentTime=0;vo.play().then(()=>audioOn=true).catch(()=>{});}}
 tl.eventCallback('onComplete',()=>start());
-gsap.ticker.add(()=>{if(!audioOn||tl.paused())return;if(Math.abs(vo.currentTime-tl.time())>.12&&tl.time()<vo.duration)vo.currentTime=tl.time();});
+gsap.ticker.add(()=>{if(!audioOn||tl.paused())return;if(Math.abs(vo.currentTime-tl.time())>.12)vo.currentTime=tl.time();});
 window.OPENER={W,H,DURATION:DUR,tl,ready:false,seek(t){tl.pause(t,false);render();}};
 window.OPENER.clipsReady=()=>CLIPS.every(c=>c.el.readyState>=2);
 window.OPENER.seekFrame=t=>{window.OPENER.seek(t);return seekClips(t);};
-addEventListener('keydown',e=>{if(/^[rR]$/.test(e.key))start();if(e.code==='Space'){e.preventDefault();if(tl.paused()){tl.play();hasVO&&vo.play();}else{tl.pause();vo.pause();}}});
+addEventListener('keydown',e=>{if(/^[rR]$/.test(e.key))start();if(e.code==='Space'){e.preventDefault();if(tl.paused()){tl.play();hasVO&&(vo.currentTime=tl.time(),vo.play());}else{tl.pause();vo.pause();}}});
 if(q.has('debug')){const dbg=$('#dbg');dbg.style.display='flex';const sc=$('#dScrub'),ck=$('#dClock');let drag=false;
   gsap.ticker.add(()=>{if(!drag)sc.value=String(tl.time()/DUR*1000);ck.textContent=tl.time().toFixed(2)+'s';$('#dPlay').textContent=tl.paused()?'Play':'Pause';});
   sc.addEventListener('pointerdown',()=>{drag=true;tl.pause();vo.pause();});addEventListener('pointerup',()=>drag=false);
   sc.addEventListener('input',()=>{tl.pause();tl.time(sc.value/1000*DUR);});$('#dPlay').onclick=()=>{if(tl.paused()){tl.play();hasVO&&(vo.currentTime=tl.time(),vo.play());}else{tl.pause();vo.pause();}};}
-Promise.all([document.fonts.ready,...[...document.images].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r;}))]).then(()=>{tl.time(0);render();window.OPENER.ready=true;if(q.has('clean'))return;
+Promise.all([document.fonts.ready]).then(()=>{tl.time(0);render();window.OPENER.ready=true;if(q.has('clean'))return;
   if(!hasVO){start();return;}
   vo.play().then(()=>{audioOn=true;vo.currentTime=0;tl.play(0);}).catch(()=>{const go=()=>{removeEventListener('pointerdown',go);removeEventListener('keydown',go);start();};addEventListener('pointerdown',go);addEventListener('keydown',go);});});
 </script>
