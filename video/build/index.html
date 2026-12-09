@@ -6,6 +6,10 @@
 <title>سيارات | SAYARAT — من أمريكا إلى عُمان</title>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="assets/fonts/cairo.css">
+<link rel="stylesheet" href="assets/fonts/reemkufi.css">
+<link rel="stylesheet" href="assets/fonts/rakkas.css">
+<link rel="stylesheet" href="assets/fonts/arefruqaa.css">
+<link rel="stylesheet" href="assets/fonts/orbitron.css">
 <style>
 :root{--red:#ff1f3d;--red2:#c8102e;--steel:#9aa6b6;--ink:#0a0a0c}
 html,body{margin:0;height:100%;background:#000;overflow:hidden}
@@ -39,6 +43,14 @@ svg{overflow:visible}
 .wa span{display:inline-flex;align-items:center;gap:22px;padding:16px 40px 16px 22px;border-radius:999px;background:rgba(255,255,255,.1);border:3px solid rgba(255,255,255,.55);
   font-family:'Cairo',sans-serif;font-weight:800;font-size:52px;letter-spacing:.04em;box-shadow:0 0 40px rgba(37,211,102,.25)}
 .wa svg{width:70px;height:70px}
+#tach{position:absolute;left:54px;bottom:84px;width:250px;height:250px;opacity:0}
+#tach .rd{position:absolute;left:0;right:0;top:132px;text-align:center;font-family:'Orbitron',sans-serif;font-weight:900;font-size:40px;direction:ltr;letter-spacing:.02em}
+#tach .rl{position:absolute;left:0;right:0;top:178px;text-align:center;font-family:'Orbitron',sans-serif;font-weight:700;font-size:17px;letter-spacing:.3em;color:rgba(255,255,255,.6);direction:ltr}
+#tach .gr{position:absolute;left:0;right:0;top:78px;text-align:center;font-family:'Orbitron',sans-serif;font-weight:900;font-size:26px;color:var(--red);direction:ltr}
+.mq{position:absolute;left:0;white-space:nowrap;font-family:'Orbitron',sans-serif;font-weight:900;font-size:150px;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.16);direction:ltr;opacity:0}
+#cnt{position:absolute;left:0;right:0;top:1400px;text-align:center;font-family:'Orbitron',sans-serif;font-weight:900;font-size:120px;direction:ltr;opacity:0;text-shadow:0 0 40px rgba(255,31,61,.6)}
+#cnt small{display:block;font-size:30px;letter-spacing:.45em;color:rgba(255,255,255,.7);margin-top:6px}
+#iris{position:absolute;left:50%;top:60%;width:200px;height:200px;margin:-100px 0 0 -100px;border-radius:50%;border:14px solid var(--red);box-shadow:0 0 60px var(--red);opacity:0}
 #prog{position:absolute;left:0;right:0;bottom:0;height:10px;background:rgba(255,255,255,.12)}
 #prog i{position:absolute;right:0;top:0;bottom:0;background:var(--red);box-shadow:0 0 18px var(--red)}
 /* hook: field of cars */
@@ -116,6 +128,11 @@ svg{overflow:visible}
       <linearGradient id="gGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fa3b8"/><stop offset=".5" stop-color="#1b2430"/><stop offset="1" stop-color="#05070a"/></linearGradient>
       <radialGradient id="gHead"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#dfe9ff"/><stop offset="1" stop-color="rgba(220,233,255,0)"/></radialGradient>
       <radialGradient id="gTail"><stop offset="0" stop-color="#ff6a7a"/><stop offset="1" stop-color="rgba(255,31,61,0)"/></radialGradient>
+      <filter id="rgbsplit" x="-5%" y="0" width="110%" height="100%" color-interpolation-filters="sRGB">
+        <feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r"/><feOffset in="r" dx="16" result="ro"/>
+        <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="g"/>
+        <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="b"/><feOffset in="b" dx="-16" result="bo"/>
+        <feBlend in="ro" in2="g" mode="screen" result="rg"/><feBlend in="rg" in2="bo" mode="screen"/></filter>
       <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
       <!-- glossy sedan, side view, nose LEFT; 900 x 300 -->
       <symbol id="car" viewBox="0 0 900 300">
@@ -180,15 +197,29 @@ svg{overflow:visible}
     <div class="cn" id="c2" style="right:46px;top:46px;border-right-width:7px;border-top-width:7px"></div>
     <div class="cn" id="c3" style="left:46px;bottom:46px;border-left-width:7px;border-bottom-width:7px"></div>
     <div class="cn" id="c4" style="right:46px;bottom:46px;border-right-width:7px;border-bottom-width:7px;border-color:var(--red)"></div>
-    <div id="bloom"></div><div id="floats"></div><div id="prog"><i></i></div></div>
+    <div id="bloom"></div>
+    <div class="mq" id="mq1" style="top:1450px">SAYARAT • USA → OMAN • AUCTION • IMPORT • SAYARAT • USA → OMAN • AUCTION • IMPORT •</div>
+    <div class="mq" id="mq2" style="top:1640px">IMPORT • SHIPPING • CUSTOMS • DELIVERY • IMPORT • SHIPPING • CUSTOMS • DELIVERY •</div>
+    <div id="cnt"></div><div id="iris"></div>
+    <div id="tach"><svg viewBox="0 0 250 250" width="250" height="250">
+      <circle cx="125" cy="125" r="118" fill="rgba(10,10,12,.55)" stroke="rgba(255,255,255,.25)" stroke-width="2"/>
+      <path id="tArcBg" d="" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="12" stroke-linecap="round"/>
+      <path id="tArcRed" d="" fill="none" stroke="rgba(255,31,61,.55)" stroke-width="12"/>
+      <path id="tArc" d="" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/>
+      <g id="tTicks"></g>
+      <line id="tNeedle" x1="125" y1="125" x2="125" y2="30" stroke="#ff1f3d" stroke-width="6" stroke-linecap="round" style="filter:drop-shadow(0 0 8px #ff1f3d)"/>
+      <circle cx="125" cy="125" r="12" fill="#ff1f3d"/></svg>
+      <div class="gr" id="tGear">G1</div><div class="rd" id="tRpm">900</div><div class="rl">RPM</div></div><div id="floats"></div><div id="prog"><i></i></div></div>
   <div id="txt"></div>
   <div id="rew">◀◀</div>
   <div id="scan"></div>
   <div id="grain"></div><div id="vig"></div><div id="flash"></div>
   <div id="dbg"><button id="dPlay">Pause</button><input id="dScrub" type="range" min="0" max="1000" value="0"><span id="dClock">0.00s</span></div>
 </div>
-<audio id="vo" src="assets/mix-khaleeji.m4a" preload="auto"></audio>
-<script src="assets/gsap.min.js"></script>
+<audio id="vo" src="assets/mix-drive.m4a" preload="auto"></audio>
+<script src="assets/gsap/gsap.min.js"></script>
+<script src="assets/gsap/CustomEase.min.js"></script>
+<script src="assets/drive.js"></script>
 <script src="assets/mapdata.js"></script>
 <script src="assets/timing.js"></script>
 <script>
@@ -209,7 +240,7 @@ line('t2','كيف وصلت|من *أمريكا إلى *عُمان؟','l',220).sty
 line('t3','فريق يتابع|*ويعمل','l',220);
 line('t4','*يحسب السيارة|ويستخرج *التقارير','l',250).style.fontSize='92px';
 line('t5','*ويشحن السيارة','l',300);
-line('t6','موجود عشان *يساعدك','m',1420).style.fontSize='82px';
+line('t6','موجود عشان *يساعدك','m',1400).style.fontSize='104px';
 line('t6b','من أمريكا إلى عُمان','s',1580);
 line('t7','اختيار السيارة|وشرائها من *المزادات','m',230);
 line('t8','إجراءات *الشحن','l',220);
@@ -225,12 +256,23 @@ const CONTACT=[];[['wa',WAICON],['tel',TELICON]].flatMap(([k,ic])=>(q.get(k)??(k
 CONTACT.forEach((d,i)=>d.style.top=(1392+i*138)+'px');
 line('t12','@sya_cars','s',CONTACT.length?1392+CONTACT.length*138+12:1660).style.direction='ltr';
 
+/* type system: each line gets its own face and entrance */
+const TYPE={t1:['Cairo','fly'],tB:['Cairo','flip'],t2:['Reem Kufi','flip'],tA:['Lalezar','slam'],t3:['Lalezar','stretch'],t4:['Cairo','fly'],
+  t5:['Rakkas','slam'],t6:['Aref Ruqaa','drop'],t6b:['Cairo','flip'],t7:['Reem Kufi','flip'],t8:['Lalezar','stretch'],t8b:['Cairo','flip'],
+  t9:['Rakkas','slam'],t10:['Lalezar','stretch'],t11:['Cairo','fly'],t12:['Orbitron','flip']};
+const WGT={'Lalezar':400,'Rakkas':400,'Reem Kufi':700,'Aref Ruqaa':700,'Orbitron':700,'Cairo':900};
+for(const id in TYPE){const e=document.getElementById(id);if(!e)continue;e.style.fontFamily=`'${TYPE[id][0]}','Cairo',sans-serif`;e.style.fontWeight=WGT[TYPE[id][0]];e.dataset.fx=TYPE[id][1];}
+gsap.registerPlugin(CustomEase);CustomEase.create('launch','M0,0 C0.08,0.6 0.18,1.08 0.42,1.02 0.62,0.98 0.8,1 1,1');
 const tl=gsap.timeline({paused:true});
 /* signature move: words FLY in from depth (scale + blur), RTL order */
 let SAYN=0;const PUNCH=[];
-function say(t,sel,{stagger=.08}={}){const el=$(sel),ws=el.querySelectorAll('.w'),d=(SAYN++%2)?1:-1;tl.set(el,{opacity:1,y:0},t);
-  tl.fromTo(ws,{opacity:0,x:d*520,y:80,z:-300,rotationY:d*-80,rotationZ:d*-10,scale:2.2,filter:'blur(18px)'},
-    {opacity:1,x:0,y:0,z:0,rotationY:0,rotationZ:0,scale:1,filter:'blur(0px)',duration:.6,ease:'expo.out',stagger,immediateRender:false},t);
+function say(t,sel,{stagger=.08}={}){const el=$(sel),ws=el.querySelectorAll('.w'),d=(SAYN++%2)?1:-1,fx=el.dataset.fx||'fly';tl.set(el,{opacity:1,y:0},t);
+  const end={opacity:1,x:0,y:0,z:0,rotationX:0,rotationY:0,rotationZ:0,scale:1,scaleX:1,scaleY:1,filter:'blur(0px)',stagger,immediateRender:false};
+  if(fx==='flip')tl.fromTo(ws,{opacity:0,y:90,rotationX:-100,transformOrigin:'50% 100%',filter:'blur(8px)'},{...end,duration:.55,ease:'launch'},t);
+  else if(fx==='slam'){tl.fromTo(ws,{opacity:0,scale:4.2,filter:'blur(22px)'},{...end,duration:.32,ease:'back.out(2.2)'},t);SHAKES.push([t+.25+stagger*(ws.length-1),12]);}
+  else if(fx==='stretch')tl.fromTo(ws,{opacity:0,scaleX:3.4,scaleY:.25,filter:'blur(10px)'},{...end,duration:.5,ease:'expo.out'},t);
+  else if(fx==='drop')tl.fromTo(ws,{opacity:0,y:-380,rotationZ:d*12,filter:'blur(10px)'},{...end,duration:.8,ease:'bounce.out'},t);
+  else tl.fromTo(ws,{opacity:0,x:d*520,y:80,z:-300,rotationY:d*-80,rotationZ:d*-10,scale:2.2,filter:'blur(18px)'},{...end,duration:.6,ease:'expo.out'},t);
   tl.fromTo(el,{scale:1},{scale:1.07,duration:3,ease:'none',immediateRender:false},t);
   const acc=el.querySelectorAll('.acc');if(acc.length)tl.fromTo(acc,{'--hb':0,color:'#ff1f3d'},{'--hb':1,color:'#ffffff',duration:.35,ease:'expo.inOut',stagger:.08,immediateRender:false},t+.35+stagger*(ws.length-1));
   PUNCH.push(t);}
@@ -242,6 +284,9 @@ function push(t,from,to){tl.to(from,{scale:2.6,opacity:0,filter:'blur(24px)',dur
 function whip(t,from,to,dir=1){tl.to(from,{x:-700*dir,filter:'blur(30px)',duration:.24,ease:'power3.in'},t);hideSc(t+.24,from);tl.set(from,{x:0,filter:'blur(0px)'},t+.25);
   showSc(t+.18,to);tl.fromTo(to,{x:700*dir,filter:'blur(30px)'},{x:0,filter:'blur(0px)',duration:.42,ease:'expo.out',immediateRender:false},t+.18);
   STREAK.push([t-.05,t+.45,dir]);}
+function iris(t,from,to){showSc(t,to);tl.fromTo(to,{clipPath:'circle(0% at 50% 60%)'},{clipPath:'circle(80% at 50% 60%)',duration:.6,ease:'expo.inOut',immediateRender:false},t);
+  tl.set(to,{clipPath:'none'},t+.61);if(from)hideSc(t+.6,from);
+  tl.fromTo('#iris',{opacity:1,scale:0},{opacity:0,scale:14,duration:.7,ease:'expo.inOut',immediateRender:false},t);}
 const flash=(t,o=.8)=>tl.fromTo('#flash',{opacity:o},{opacity:0,duration:.4,ease:'power2.out',immediateRender:false},t);
 const shake=(t,a=22)=>tl.fromTo('#stage',{'--sh':0},{'--sh':1,duration:.4,ease:'none',immediateRender:false,onUpdate:function(){SHAKE=[t,a];}},t);
 let SHAKE=null;const SHAKES=[];const STREAK=[];
@@ -288,7 +333,7 @@ say(B.brand+1.4,'#t6');say(B.brand+3.9,'#t6b',{stagger:.05});
 tl.fromTo('#logo',{'--sx':'-200px'},{'--sx':'760px',duration:1,ease:'power2.inOut',immediateRender:false},B.brand+3.6);
 unsay(B.auction-.3,'#t6');unsay(B.auction-.3,'#t6b');
 /* ---------- 7 AUCTION: spotlight, gavel, SOLD ---------- */
-push(B.auction-.2,'#sbrand','#sauc');tl.set('#logo',{y:0,scale:1},B.auction+.2);
+iris(B.auction-.25,'#sbrand','#sauc');tl.set('#logo',{y:0,scale:1},B.auction+.2);
 tl.fromTo('#acar',{x:-1100},{x:0,duration:.8,ease:'expo.out',immediateRender:false},B.auction);
 say(B.auction+.3,'#t7');
 tl.fromTo('#gavel',{opacity:0,rotation:-60,y:-120},{opacity:1,rotation:-60,y:0,duration:.4,ease:'power2.out',immediateRender:false},B.gavel-1.1);
@@ -307,7 +352,7 @@ unsay(B.yard-.2,'#t9');
 mapOut(B.yard-.3);
 say(B.yard+.2,'#t10');unsay(B.close-.2,'#t10');
 /* ---------- 11 CLOSE ---------- */
-push(B.close-.15,'#syard','#sbrand');tl.set('#logo',{y:-270,scale:1},B.close);
+iris(B.close-.2,null,'#sbrand');tl.set('#logo',{y:-270,scale:1},B.close);
 flash(B.close+.35,.9);
 tl.fromTo('#logo',{scale:3.4,filter:'blur(30px)',rotation:20},{scale:1,filter:'blur(0px)',rotation:0,duration:.45,ease:'expo.out',immediateRender:false},B.close+.35);
 ringBurst(B.close+.4,'#ring1',2.8);ringBurst(B.close+.55,'#ring2',2.2);
@@ -393,7 +438,38 @@ const FL=[];const FS=['<svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="24" f
  '<svg viewBox="0 0 60 60"><path d="M30 6L54 50H6Z" fill="none" stroke="#fff" stroke-width="5"/></svg>',
  '<svg viewBox="0 0 60 60"><rect x="8" y="8" width="44" height="44" fill="none" stroke="#ff1f3d" stroke-width="5"/></svg>'];
 for(let i=0;i<16;i++){const e=document.createElement('div');e.className='fl';const sz=30+hash(i+200)*60;e.style.width=e.style.height=sz+'px';e.innerHTML=FS[i%4];$('#floats').appendChild(e);FL.push({e,x:hash(i+300)*1080,y:hash(i+400)*1920,sp:40+hash(i+500)*90,r:hash(i+600)*360,rs:(hash(i+700)-.5)*90});}
+/* tachometer geometry */
+const TA0=135,TA1=405,arcP=(a0,a1,r=98)=>{const p=a=>[125+r*Math.cos(a*Math.PI/180),125+r*Math.sin(a*Math.PI/180)];const[x0,y0]=p(a0),[x1,y1]=p(a1);return `M${x0} ${y0} A${r} ${r} 0 ${a1-a0>180?1:0} 1 ${x1} ${y1}`;};
+const rpmA=r=>TA0+(TA1-TA0)*clamp(r/8000,0,1);
+$('#tArcBg').setAttribute('d',arcP(TA0,TA1));$('#tArcRed').setAttribute('d',arcP(rpmA(6500),TA1));
+for(let i=0;i<=8;i++){const a=rpmA(i*1000)*Math.PI/180,l=S('line',{x1:125+80*Math.cos(a),y1:125+80*Math.sin(a),x2:125+70*Math.cos(a),y2:125+70*Math.sin(a),stroke:i>=7?'#ff1f3d':'#fff','stroke-width':4},$('#tTicks'));}
+const D=window.DRIVE||{fps:30,rpm:[900],kicks:[],shifts:[]};
+const GL=[B.cut2,B.team-.15,B.team2,B.team3,B.yard2,B.oman];
 function renderShapes(t){
+  /* engine-driven tachometer */
+  const fi=clamp(t*D.fps,0,D.rpm.length-1),i0=Math.floor(fi),rpm=D.rpm[i0]+(D.rpm[Math.min(i0+1,D.rpm.length-1)]-D.rpm[i0])*(fi-i0);
+  const tv=smooth((t-.4)/.5)*(1-smooth((t-(B.close-.3))/.3));$('#tach').style.opacity=tv;
+  $('#tNeedle').setAttribute('transform',`rotate(${rpmA(rpm)+90} 125 125)`);$('#tArc').setAttribute('d',arcP(TA0,Math.max(TA0+.5,rpmA(rpm))));
+  $('#tArc').setAttribute('stroke',rpm>6500?'#ff1f3d':'#fff');$('#tRpm').textContent=Math.round(rpm/10)*10;
+  $('#tGear').textContent='G'+Math.min(6,1+D.shifts.filter(x=>x<=t).length);
+  $('#tach').style.filter=rpm>6800?`drop-shadow(0 0 ${10+20*Math.abs(Math.sin(t*40))}px #ff1f3d)`:'none';
+  /* everything breathes with the kick drum */
+  let kp=0;for(const k of D.kicks){if(k>t)break;kp=Math.max(kp,Math.exp(-(t-k)/.11));}
+  ['#c1','#c2','#c3','#c4'].forEach(id=>$(id).style.scale=1+.18*kp);$('#vig').style.opacity=1+.0*kp;
+  /* glitch slices on footage cuts */
+  let g=0;for(const c of GL){const k=t-c+.06;if(k>0&&k<.24)g=1;}
+  const gj=g?(hash(Math.floor(t*30))*2-1)*26:0;
+  $('#foot').style.filter=g?'url(#rgbsplit)':'';$('#foot').style.translate=`${gj}px 0`;$('#txt').style.filter=g?'url(#rgbsplit)':'';
+  /* outlined marquee rows drift in opposite directions */
+  const mv=1-Math.max(smooth((t-(B.brand-.2))/.3)*(1-smooth((t-(B.auction-.2))/.3)),smooth((t-(B.close-.3))/.3));
+  $('#mq1').style.opacity=mv;$('#mq2').style.opacity=mv;
+  $('#mq1').style.transform=`translateX(${-((t*140)%2400)}px)`;$('#mq2').style.transform=`translateX(${-2400+((t*110)%2400)}px)`;
+  /* counters: distance on the flight, days on the voyage */
+  const cn=$('#cnt');
+  if(t>B.ask+.5&&t<B.team-.3){const u=smooth((t-B.ask-.5)/3.2);cn.innerHTML=`${Math.round(12500*u).toLocaleString('en-US')}<small>KM · USA → OMAN</small>`;cn.style.opacity=smooth((t-B.ask-.5)/.3)*(1-smooth((t-(B.team-.6))/.3));}
+  else if(t>B.sea+.3&&t<B.oman-.1){const u=smooth((t-B.sea-.3)/(B.oman-B.sea-.6));cn.innerHTML=`DAY ${String(Math.max(1,Math.round(60*u))).padStart(2,'0')}<small>SHIPPING · AT SEA</small>`;cn.style.opacity=smooth((t-B.sea-.3)/.3)*(1-smooth((t-(B.oman-.35))/.25));}
+  else cn.style.opacity=0;
+
   /* light bloom from the centre on every cut */
   let act=null;for(const c of CUTS){if(t>c-.3&&t<c+.28){act=c;}}
   {const e=$('#bloom');if(act==null){e.style.opacity=0;}else{const u=clamp((t-act+.3)/.58,0,1);e.style.opacity=(Math.sin(Math.PI*u)*.7).toFixed(3);e.style.transform=`scale(${(.25+1.6*u).toFixed(3)})`;}}
@@ -404,7 +480,7 @@ function renderShapes(t){
   $('#prog i').style.width=(100*t/DUR).toFixed(2)+'%';
   /* zoom punch on every line of text */
   let pz=0;for(const p of PUNCH){const k=t-p;if(k>0&&k<.5)pz=Math.max(pz,Math.sin(Math.PI*k/.5)*(1-k/.5));}
-  const z=1+.06*pz;$('#foot').style.scale=z;$$('.sc').forEach(e=>e.style.scale=z);}
+  const z=1+.06*pz+.012*kp;$('#foot').style.scale=z;$$('.sc').forEach(e=>e.style.scale=z);}
 
 /* ---------- per-frame render (pure function of t) ---------- */
 const stk=$('#streaks');for(let i=0;i<26;i++){const d=document.createElement('div');d.className='stk';stk.appendChild(d);}
