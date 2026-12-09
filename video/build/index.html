@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <title>سيارات | SAYARAT — من أمريكا إلى عُمان</title>
 <link rel="stylesheet" href="assets/fonts/fonts.css">
-<link rel="stylesheet" href="assets/fonts/changa.css">
+<link rel="stylesheet" href="assets/fonts/cairo.css">
 <style>
 :root{--red:#ff1f3d;--red2:#c8102e;--steel:#9aa6b6;--ink:#0a0a0c}
 html,body{margin:0;height:100%;background:#000;overflow:hidden}
@@ -25,18 +25,19 @@ svg{overflow:visible}
 .stk{position:absolute;height:4px;border-radius:2px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.85),transparent)}
 #scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.08) 0 3px,transparent 3px 7px);opacity:0;pointer-events:none}
 /* text */
-.line{font-family:'Changa','Alexandria',sans-serif;white-space:nowrap;transform-style:preserve-3d;perspective:900px;position:absolute;left:40px;right:40px;text-align:center;line-height:1.12;opacity:0;font-weight:900;letter-spacing:-.01em;text-shadow:0 0 40px rgba(255,31,61,.25),0 8px 30px rgba(0,0,0,.6)}
+.line{font-family:'Cairo','Alexandria',sans-serif;font-weight:900;line-height:1.25;white-space:nowrap;transform-style:preserve-3d;perspective:900px;position:absolute;left:40px;right:40px;text-align:center;line-height:1.12;opacity:0;font-weight:900;letter-spacing:-.01em;text-shadow:0 0 40px rgba(255,31,61,.25),0 8px 30px rgba(0,0,0,.6)}
 .w{display:inline-block;opacity:0}
 .xl{font-size:150px}.l{font-size:118px}.m{font-size:88px}.s{font-size:54px;font-weight:500;letter-spacing:.02em}
 .acc{color:var(--red);padding:0 .14em;border-radius:.1em;background:linear-gradient(var(--red),var(--red)) no-repeat right 58%/calc(var(--hb,0)*100%) 82%}
 /* shapes */
 #shapes{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .cn{position:absolute;width:90px;height:90px;border:0 solid #fff;opacity:.85}
-.slash{position:absolute;left:0;width:2600px;transform-origin:50% 50%}
+#bloom{position:absolute;left:50%;top:50%;width:1600px;height:1600px;margin:-800px 0 0 -800px;border-radius:50%;opacity:0;mix-blend-mode:screen;
+  background:radial-gradient(circle,rgba(255,200,205,.55) 0,rgba(255,50,70,.5) 20%,rgba(200,16,46,.25) 44%,transparent 68%)}
 .fl{position:absolute;opacity:.28}
 .wa{position:absolute;left:0;right:0;text-align:center;opacity:0;direction:ltr}
 .wa span{display:inline-flex;align-items:center;gap:22px;padding:16px 40px 16px 22px;border-radius:999px;background:rgba(255,255,255,.1);border:3px solid rgba(255,255,255,.55);
-  font-family:'Changa',sans-serif;font-weight:700;font-size:52px;letter-spacing:.04em;box-shadow:0 0 40px rgba(37,211,102,.25)}
+  font-family:'Cairo',sans-serif;font-weight:800;font-size:52px;letter-spacing:.04em;box-shadow:0 0 40px rgba(37,211,102,.25)}
 .wa svg{width:70px;height:70px}
 #prog{position:absolute;left:0;right:0;bottom:0;height:10px;background:rgba(255,255,255,.12)}
 #prog i{position:absolute;right:0;top:0;bottom:0;background:var(--red);box-shadow:0 0 18px var(--red)}
@@ -179,14 +180,14 @@ svg{overflow:visible}
     <div class="cn" id="c2" style="right:46px;top:46px;border-right-width:7px;border-top-width:7px"></div>
     <div class="cn" id="c3" style="left:46px;bottom:46px;border-left-width:7px;border-bottom-width:7px"></div>
     <div class="cn" id="c4" style="right:46px;bottom:46px;border-right-width:7px;border-bottom-width:7px;border-color:var(--red)"></div>
-    <div id="slashes"></div><div id="floats"></div><div id="prog"><i></i></div></div>
+    <div id="bloom"></div><div id="floats"></div><div id="prog"><i></i></div></div>
   <div id="txt"></div>
   <div id="rew">◀◀</div>
   <div id="scan"></div>
   <div id="grain"></div><div id="vig"></div><div id="flash"></div>
   <div id="dbg"><button id="dPlay">Pause</button><input id="dScrub" type="range" min="0" max="1000" value="0"><span id="dClock">0.00s</span></div>
 </div>
-<audio id="vo" src="assets/mix-phonk.m4a" preload="auto"></audio>
+<audio id="vo" src="assets/mix-khaleeji.m4a" preload="auto"></audio>
 <script src="assets/gsap.min.js"></script>
 <script src="assets/mapdata.js"></script>
 <script src="assets/timing.js"></script>
@@ -386,17 +387,16 @@ function renderFoot(t){let shade=0;
 
 /* ---------- motion shapes ---------- */
 const CUTS=['cut2','ask','team','team2','team3','calc','ship','brand','auction','sea','oman','yard','yard2','close'].map(k=>B[k]).filter(x=>x!=null);
-const SL=[];[[150,'#ff1f3d'],[46,'#ffffff'],[90,'#ff1f3d'],[22,'#ffffff']].forEach(([h,c],i)=>{const e=document.createElement('div');e.className='slash';e.style.height=h+'px';e.style.background=c;$('#slashes').appendChild(e);SL.push({e,h,i});});
+/* (slash lines removed) */
 const FL=[];const FS=['<svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="24" fill="none" stroke="#fff" stroke-width="5"/></svg>',
  '<svg viewBox="0 0 60 60"><path d="M30 6V54M6 30H54" stroke="#ff1f3d" stroke-width="7"/></svg>',
  '<svg viewBox="0 0 60 60"><path d="M30 6L54 50H6Z" fill="none" stroke="#fff" stroke-width="5"/></svg>',
  '<svg viewBox="0 0 60 60"><rect x="8" y="8" width="44" height="44" fill="none" stroke="#ff1f3d" stroke-width="5"/></svg>'];
 for(let i=0;i<16;i++){const e=document.createElement('div');e.className='fl';const sz=30+hash(i+200)*60;e.style.width=e.style.height=sz+'px';e.innerHTML=FS[i%4];$('#floats').appendChild(e);FL.push({e,x:hash(i+300)*1080,y:hash(i+400)*1920,sp:40+hash(i+500)*90,r:hash(i+600)*360,rs:(hash(i+700)-.5)*90});}
 function renderShapes(t){
-  /* slashes sweep diagonally across on every cut */
+  /* light bloom from the centre on every cut */
   let act=null;for(const c of CUTS){if(t>c-.3&&t<c+.28){act=c;}}
-  for(const o of SL){if(act==null){o.e.style.opacity=0;continue;}const u=(t-act+.3)/.58,k=clamp(u*1.25-o.i*.08,0,1),x=1700-3600*(k*k*(3-2*k));
-    o.e.style.opacity=k>0&&k<1?1:0;o.e.style.top=(700+o.i*95-o.h/2)+'px';o.e.style.transform=`translateX(${x-760}px) rotate(-24deg)`;}
+  {const e=$('#bloom');if(act==null){e.style.opacity=0;}else{const u=clamp((t-act+.3)/.58,0,1);e.style.opacity=(Math.sin(Math.PI*u)*.7).toFixed(3);e.style.transform=`scale(${(.25+1.6*u).toFixed(3)})`;}}
   /* corner brackets breathe and snap in at the start */
   const ci=smooth(t/.6),br=14*Math.sin(t*1.6);['#c1','#c2','#c3','#c4'].forEach((id,i)=>{const e=$(id),sx=i%2?-1:1,sy=i<2?1:-1;e.style.transform=`translate(${sx*(br+(1-ci)*-120)}px,${sy*(br+(1-ci)*-120)}px)`;e.style.opacity=.85*ci;});
   /* floating outline shapes drift up and spin */
