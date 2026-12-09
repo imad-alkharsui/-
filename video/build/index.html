@@ -36,7 +36,7 @@ svg{overflow:visible}
 .fl{position:absolute;opacity:.28}
 .wa{position:absolute;left:0;right:0;text-align:center;opacity:0;direction:ltr}
 .wa span{display:inline-flex;align-items:center;gap:22px;padding:16px 40px 16px 22px;border-radius:999px;background:rgba(255,255,255,.1);border:3px solid rgba(255,255,255,.55);
-  font-family:'Changa',sans-serif;font-weight:700;font-size:58px;letter-spacing:.04em;box-shadow:0 0 40px rgba(37,211,102,.25)}
+  font-family:'Changa',sans-serif;font-weight:700;font-size:52px;letter-spacing:.04em;box-shadow:0 0 40px rgba(37,211,102,.25)}
 .wa svg{width:70px;height:70px}
 #prog{position:absolute;left:0;right:0;bottom:0;height:10px;background:rgba(255,255,255,.12)}
 #prog i{position:absolute;right:0;top:0;bottom:0;background:var(--red);box-shadow:0 0 18px var(--red)}
@@ -215,14 +215,14 @@ line('t8','إجراءات *الشحن','l',220);
 line('t8b','شهر إلى شهرين','s',390);
 line('t9','أراضي *السلطنة','l',220);
 line('t10','ساحتنا في *عُمان','m',300);
-line('t11','سيارتك من المزاد،|*بين *يديك','m',1290);
+line('t11','سيارتك من المزاد،|*بين *يديك','m',1170);
 /* contact: ?wa=96899999999 (WhatsApp) and optional ?tel=... shown as pills in the close */
 const WAICON='<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#25d366"/><path d="M16 7a9 9 0 0 0-7.8 13.5L7 25l4.6-1.2A9 9 0 1 0 16 7z" fill="#fff"/><path d="M12.6 11.6c.3-.6.6-.6.9-.6h.6c.2 0 .4 0 .6.5l.8 2c.1.2 0 .4-.1.6l-.5.6c-.1.2-.2.3 0 .6a7 7 0 0 0 3.3 2.9c.3.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.2.4.4 0 .5-.2 1.3-.8 1.7-.6.5-1.6.7-2.7.3a10 10 0 0 1-5.6-4.9c-.7-1.4-.5-2.6-.1-3.1z" fill="#25d366"/></svg>';
 const TELICON='<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#ff1f3d"/><path d="M11.5 8.5l2.3-.5 1.4 3.6-1.6 1.2a8.5 8.5 0 0 0 4.1 4.1l1.2-1.6 3.6 1.4-.5 2.3c-.2.8-.9 1.3-1.7 1.3A12.6 12.6 0 0 1 10.2 10.2c0-.8.5-1.5 1.3-1.7z" fill="#fff"/></svg>';
 const fmt=n=>n.replace(/[^0-9+]/g,'').replace(/^(\+?968)?(\d{4})(\d{4})$/,(m,c,a,b)=>'+968 '+a+' '+b);
-const CONTACT=[];[['wa',WAICON],['tel',TELICON]].forEach(([k,ic])=>{const v=q.get(k);if(!v)return;const d=document.createElement('div');d.className='wa';d.id='ct_'+k;d.innerHTML=`<span>${ic}${fmt(v)}</span>`;$('#txt').appendChild(d);CONTACT.push(d);});
-CONTACT.forEach((d,i)=>d.style.top=(1480+i*150)+'px');
-line('t12','@sya_cars','s',CONTACT.length?1480+CONTACT.length*150+10:1660).style.direction='ltr';
+const CONTACT=[];[['wa',WAICON],['tel',TELICON]].flatMap(([k,ic])=>(q.get(k)??(k==='tel'?'99147857,77263844,77332524':'')).split(',').filter(Boolean).map(v=>[k,ic,v])).slice(0,3).forEach(([k,ic,v])=>{const d=document.createElement('div');d.className='wa';d.id='ct_'+k+CONTACT.length;d.innerHTML=`<span>${ic}${fmt(v)}</span>`;$('#txt').appendChild(d);CONTACT.push(d);});
+CONTACT.forEach((d,i)=>d.style.top=(1392+i*138)+'px');
+line('t12','@sya_cars','s',CONTACT.length?1392+CONTACT.length*138+12:1660).style.direction='ltr';
 
 const tl=gsap.timeline({paused:true});
 /* signature move: words FLY in from depth (scale + blur), RTL order */
@@ -306,7 +306,7 @@ unsay(B.yard-.2,'#t9');
 mapOut(B.yard-.3);
 say(B.yard+.2,'#t10');unsay(B.close-.2,'#t10');
 /* ---------- 11 CLOSE ---------- */
-push(B.close-.15,'#syard','#sbrand');tl.set('#logo',{y:-200,scale:1},B.close);
+push(B.close-.15,'#syard','#sbrand');tl.set('#logo',{y:-270,scale:1},B.close);
 flash(B.close+.35,.9);
 tl.fromTo('#logo',{scale:3.4,filter:'blur(30px)',rotation:20},{scale:1,filter:'blur(0px)',rotation:0,duration:.45,ease:'expo.out',immediateRender:false},B.close+.35);
 ringBurst(B.close+.4,'#ring1',2.8);ringBurst(B.close+.55,'#ring2',2.2);
