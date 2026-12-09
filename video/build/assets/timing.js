@@ -1,3 +1,3 @@
 /* Shared timing: the beats of the voice-over (seconds). Read by index.html and by src/music.py.
-   Matched to the AI voice (raw/vo-ai.mp3). The timing for the recorded voice is in timing-myvoice.js. */
-window.B={hook:0, cut2:3.3, ask:5.5, team:10.5, team2:13.6, team3:14.95, calc:16.3, ship:18.05, brand:20.0, auction:26.1, gavel:28.6, sea:29.6, oman:31.7, pin:32.9, yard:34.3, yard2:35.1, close:36.0, end:40};
+   Matched to the AI voice raw/vo-ai2.mp3. Older maps: timing-myvoice.js (recorded voice), timing-ai1.js (first AI voice). */
+window.B={hook:0, cut2:2.3, ask:4.7, team:10.0, team2:13.4, team3:14.9, calc:16.1, ship:19.65, brand:21.85, auction:27.55, gavel:30.2, sea:31.25, oman:33.3, pin:35.4, yard:36.0, yard2:36.5, close:37.0, end:42};
