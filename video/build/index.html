@@ -305,20 +305,33 @@ const pinRing=S('circle',{cx:P1[0],cy:P1[1],r:0,fill:'none',stroke:'#ff1f3d','st
 const shipDot=S('circle',{r:16,fill:'#fff',filter:'url(#glow)'},mapCam);
 const lab=(txt,x,y,fs,col)=>{const e=S('text',{x,y,'font-family':'Alexandria','font-weight':900,'font-size':fs,fill:col,'text-anchor':'middle'},mapCam);e.textContent=txt;return e;};
 const lU=lab('أمريكا',P0[0]-120,P0[1]+150,100,'#9ab8e0'),lO=lab('عُمان',P1[0]+40,P1[1]+170,110,'#ff1f3d');
+const OC={x:3742,y:972};   /* centre of Oman in map units */
+omanP.setAttribute('vector-effect','non-scaling-stroke');omanP.setAttribute('stroke','#fff');omanP.setAttribute('fill','#ff1f3d');
+[lU,lO].forEach(e=>{e.setAttribute('paint-order','stroke');e.setAttribute('stroke','#000');});
+lO.setAttribute('fill','#fff');lO.setAttribute('x',OC.x);
+function z0(c){return (.5+2.7*smooth((c-.6)/.4))*(1-.45*Math.sin(Math.PI*clamp(c/.75,0,1)));}
 function renderMap(t){
-  let z,cx,cy;
-  if(t<B.team){ /* ASK: wide, arc draws */
-    const u=smooth((t-B.ask-.5)/2.6);arc.setAttribute('stroke-dashoffset',0);arc.style.opacity=1;arc.setAttribute('stroke-dasharray',`${AL*u} ${AL}`);
-    const p=arc.getPointAtLength(AL*u);dotA.setAttribute('cx',p.x);dotA.setAttribute('cy',p.y);dotA.style.opacity=u>0&&u<1?1:0;
-    route.style.opacity=0;shipDot.style.opacity=0;z=.3+.03*smooth((t-B.ask)/4.6);cx=(P0[0]+P1[0])/2;cy=(P0[1]+P1[1])/2-150;lU.style.opacity=lO.style.opacity=1;}
-  else{ /* SEA + OMAN */
+  let z,cx,cy,hl;
+  if(t<B.team){ /* ASK: the camera rides the flight arc from America and lands close on Oman */
+    const c=smooth((t-B.ask-.4)/3.2);
+    arc.style.opacity=1;arc.setAttribute('stroke-dasharray',`${AL*c} ${AL}`);
+    const p=arc.getPointAtLength(AL*c);dotA.setAttribute('cx',p.x);dotA.setAttribute('cy',p.y);dotA.setAttribute('r',18/Math.max(z0(c),.3));dotA.style.opacity=c>0&&c<1?1:0;
+    route.style.opacity=0;shipDot.style.opacity=0;
+    const m=smooth((c-.6)/.4);z=z0(c);cx=p.x+(OC.x-p.x)*m;cy=p.y+(OC.y-p.y)*m;
+    hl=smooth((t-(B.ask+3.5))/.4);lU.style.opacity=1-m;lO.style.opacity=smooth((c-.7)/.2);}
+  else{ /* SEA + OMAN: route draws, then the camera dives onto Oman */
     arc.style.opacity=0;dotA.style.opacity=0;route.style.opacity=1;
     const T0=B.sea+.2,T1=B.oman-.15,u=smooth((t-T0)/(T1-T0));route.setAttribute('stroke-dashoffset',RL*(1-u));
     const p=route.getPointAtLength(RL*u);shipDot.setAttribute('cx',p.x);shipDot.setAttribute('cy',p.y);shipDot.style.opacity=u<1?1:0;
-    const zo=smooth((t-B.oman)/.9);z=.42+(.42*0+1.25-.42)*zo;cx=p.x+(P1[0]-p.x)*zo;cy=p.y+(P1[1]+80-p.y)*zo;
-    lU.style.opacity=1-zo;lO.style.opacity=smooth((t-B.pin)/.3);}
-  const pk=smooth((t-B.pin)/.25);pin.setAttribute('r',22*pk);pinRing.setAttribute('r',22+140*smooth((t-B.pin)/.8));pinRing.style.opacity=t>B.pin?1-smooth((t-B.pin)/.8):0;
-  omanP.setAttribute('fill',t>B.pin?'#7a0a1a':'#3a0a12');
+    const zo=smooth((t-B.oman)/.9);z=.42+(3.0-.42)*zo;cx=p.x+(OC.x-p.x)*zo;cy=p.y+(OC.y-p.y)*zo;
+    hl=smooth((t-B.pin)/.3);lU.style.opacity=1-zo;lO.style.opacity=1;}
+  /* Oman glows; label and pin keep a fixed size on screen */
+  arc.setAttribute('stroke-width',7/z);route.setAttribute('stroke-width',Math.min(10,9/z));
+  omanP.setAttribute('fill-opacity',(.25+.6*hl).toFixed(3));omanP.setAttribute('stroke-width',(3+3*hl).toFixed(2));
+  const fs=130/z;lO.setAttribute('font-size',fs);lO.setAttribute('y',1088+fs*1.25);lO.setAttribute('stroke-width',10/z);
+  lU.setAttribute('font-size',90/z);lU.setAttribute('stroke-width',8/z);
+  const rk=t<B.team?hl:smooth((t-B.pin)/.25),rr=t<B.team?smooth((t-(B.ask+3.5))/.8):smooth((t-B.pin)/.8);
+  pin.setAttribute('r',(24/z)*rk);pinRing.setAttribute('r',(24+150*rr)/z);pinRing.setAttribute('stroke-width',6/z);pinRing.style.opacity=rk>0?1-rr:0;
   mapCam.setAttribute('transform',`translate(540 1000) scale(${z*(1+Math.sin(t*.7)*.01)}) translate(${-cx} ${-cy})`);}
 
 /* ---------- footage: each shot lands exactly when the voice names it ---------- */
