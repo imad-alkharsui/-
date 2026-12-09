@@ -168,7 +168,7 @@ svg{overflow:visible}
   <div id="grain"></div><div id="vig"></div><div id="flash"></div>
   <div id="dbg"><button id="dPlay">Pause</button><input id="dScrub" type="range" min="0" max="1000" value="0"><span id="dClock">0.00s</span></div>
 </div>
-<audio id="vo" src="assets/mix.m4a" preload="auto"></audio>
+<audio id="vo" src="assets/mix-ai.m4a" preload="auto"></audio>
 <script src="assets/gsap.min.js"></script>
 <script src="assets/mapdata.js"></script>
 <script src="assets/timing.js"></script>
@@ -187,7 +187,7 @@ line('t1','شفت *هالكمية|من السيارات؟','xl',230).style.fontS
 line('tB','الموجودة في *الساحة|في *عُمان','l',230).style.fontSize='96px';
 line('tA','وراء كل|*هالسيارات','l',230);
 line('t2','كيف وصلت|من *أمريكا إلى *عُمان؟','l',220).style.fontSize='94px';
-line('t3','فريق يتابع|ويعمل *بصمت','l',220);
+line('t3','فريق يتابع|*ويعمل','l',220);
 line('t4','*يحسب السيارة','l',260);
 line('t5','*ويشحن السيارة','l',300);
 line('t6','موجود عشان *يساعدك','m',1420).style.fontSize='82px';
@@ -254,7 +254,7 @@ tl.fromTo('#logo',{scale:3.4,filter:'blur(30px)',rotation:-20},{scale:1,filter:'
 ringBurst(B.brand+.05,'#ring1',2.8);ringBurst(B.brand+.2,'#ring2',2.2);
 tl.fromTo('#logo',{'--sx':'-200px'},{'--sx':'760px',duration:1,ease:'power2.inOut',immediateRender:false},B.brand+.8);
 tl.to('#logo',{y:-260,scale:.82,duration:.8,ease:'expo.inOut'},B.brand+1.0);
-say(B.brand+1.4,'#t6');say(B.brand+2.3,'#t6b',{stagger:.05});
+say(B.brand+1.4,'#t6');say(B.brand+3.4,'#t6b',{stagger:.05});
 tl.fromTo('#logo',{'--sx':'-200px'},{'--sx':'760px',duration:1,ease:'power2.inOut',immediateRender:false},B.brand+3.6);
 unsay(B.auction-.3,'#t6');unsay(B.auction-.3,'#t6b');
 /* ---------- 7 AUCTION: spotlight, gavel, SOLD ---------- */
@@ -336,8 +336,8 @@ function renderMap(t){
 
 /* ---------- footage: each shot lands exactly when the voice names it ---------- */
 const FOOT=[ // shot, from, to, rate, mode (f = full screen, b = blurred backdrop)
- [1,0,B.cut2,.9,'f'],[2,B.cut2,B.ask,.7,'f'],
- [5,B.team-.15,B.team2,.9,'f'],[3,B.team2,B.team3,.8,'f'],[6,B.team3,B.calc-.05,.8,'f'],
+ [1,0,B.cut2,.7,'f'],[2,B.cut2,B.ask,.7,'f'],
+ [5,B.team-.15,B.team2,.68,'f'],[3,B.team2,B.team3,.8,'f'],[6,B.team3,B.calc-.05,.8,'f'],
  [4,B.calc-.05,B.ship-.05,.9,'b'],
  [1,B.brand-.1,B.auction-.1,.4,'b'],
  [8,B.yard-.1,B.yard2,.75,'f'],[9,B.yard2,B.close,.8,'f'],
