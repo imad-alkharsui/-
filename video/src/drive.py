@@ -13,6 +13,8 @@ src = open(sys.argv[1], encoding='utf-8').read()
 B = {k: float(v) for k, v in re.findall(r'(\w+)\s*:\s*([\d.]+)', src.split('window.B=')[1].split('}')[0])}
 DUR = B['end']; N = int(DUR * SR); T = np.arange(N) / SR
 rng = np.random.default_rng(5)
+import os
+CALM = os.environ.get('CALM') == '1'   # CALM=1: no engine / speed sounds, softer drums and a warm pad instead of stabs
 BPM = 150.0; BEAT = 60 / BPM; S16 = BEAT / 4
 
 def bus(): return np.zeros((2, N))
@@ -39,7 +41,7 @@ def add(b, sig, at, g=1.0, pan=0.0):
 def kick(g=1.0):
     n = int(.4 * SR); t = t_(n); f = 48 + 160 * np.exp(-t / .028)
     x = np.sin(2 * np.pi * np.cumsum(f) / SR) * env(n, .0008, .13) + noise(n) * env(n, .0004, .003) * .5
-    return np.tanh(x * 2.8) * .85 * g
+    return np.tanh(x * (1.4 if CALM else 2.8)) * .85 * g
 def snare(g=1.0):
     n = int(.4 * SR); t = t_(n)
     body = np.sin(2 * np.pi * np.cumsum(200 + 80 * np.exp(-t / .02)) / SR) * env(n, .001, .06)
@@ -51,7 +53,7 @@ def reese(f, dur):
     n = int(dur * SR); t = t_(n)
     x = sum(2 * ((t * f * (1 + d)) % 1) - 1 for d in (-.012, 0, .013)) / 3
     x = lp(x, 180 + 900 * (.5 + .5 * np.sin(2 * np.pi * 2.5 * t)))
-    return np.tanh(x * 2.5) * np.minimum(1, t / .01) * np.minimum(1, (dur - t) / .03) * .55
+    return np.tanh(x * (1.1 if CALM else 2.5)) * np.minimum(1, t / .01) * np.minimum(1, (dur - t) / .03) * .55
 def stab(freqs, dur=.18):
     n = int(dur * SR); t = t_(n)
     x = sum(2 * ((t * f * (1 + d)) % 1) - 1 for f in freqs for d in (-.008, 0, .008)) / (3 * len(freqs))
@@ -105,11 +107,11 @@ def engine():
     x = lp(np.tanh(x * (1.2 + 1.5 * load)), 900 + RPM * .35)
     lvl = .35 + .45 * np.clip((RPM - 900) / 6000, 0, 1) + .25 * load
     return x * lvl * .55
-eng = engine(); ENG[0] += eng * .98; ENG[1] += np.roll(eng, 30) * .98
+if not CALM: eng = engine(); ENG[0] += eng * .98; ENG[1] += np.roll(eng, 30) * .98
 # turbo spool whistle, follows RPM while it climbs
 spool = np.sin(2 * np.pi * np.cumsum(2000 + RPM * .55) / SR) * np.clip(np.gradient(RPM) * SR / 6000, 0, 1) * .06
-ENG[0] += spool; ENG[1] += spool
-for s in SHIFTS:
+if not CALM: ENG[0] += spool; ENG[1] += spool
+for s in ([] if CALM else SHIFTS):
     add(FX, clunk(), s - .02, .8); add(FX, blowoff(), s, .7, .3)
     for j in range(3): add(FX, pop(.8 - j * .2), s + .06 + j * .07 + rng.random() * .03, 1, -.3 + .3 * j)
 
@@ -136,12 +138,12 @@ for a, b, lvl in sections:
             continue
         if lvl in (1, 2, 4):
             if st in (0, 6, 10) or (lvl >= 2 and st == 14 and bar % 2): add(DRM, kick(), t); KICKS.append(t)
-            if st == 8: add(DRM, snare(), t)
+            if st == 8: add(DRM, snare(.6 if CALM else 1), t)
             if lvl >= 2 and st == 15 and bar == 3: add(DRM, snare(.5), t)
             add(DRM, hat(.95 if st % 4 == 2 else .45, open_=(st == 14)), t, 1, .2 if st % 2 else -.2)
             if lvl >= 2 and bar % 2 and st >= 12: add(DRM, hat(.45), t + S16 / 2, 1, .3)
             if lvl >= 2 and st in (0, 6, 10): add(BAS, reese(E1 * semi(r), S16 * (6 if st == 0 else 4)), t)
-            if lvl == 4 and st in (2, 6, 10, 14): add(SYN, stab([f * semi(r) for f in CH.get(r, CH[0])]) if r in CH else stab(CH[0]), t, .8, .2 if st % 4 else -.2)
+            if lvl == 4 and not CALM and st in (2, 6, 10, 14): add(SYN, stab([f * semi(r) for f in CH.get(r, CH[0])]) if r in CH else stab(CH[0]), t, .8, .2 if st % 4 else -.2)
         if lvl == 3:                                   # launch build: snare roll accelerating
             u = (t - a) / max(b - a, 1e-3)
             if st % (2 if u < .5 else 1) == 0: add(DRM, snare(.25 + .75 * u), t)
@@ -150,16 +152,27 @@ for a, b, lvl in sections:
 
 add(FX, riser(1.8), B['ask'] - 1.8, .6); add(FX, impact(.8), B['ask'])
 add(FX, riser(2.0), B['brand'] - 2.0, .9); add(FX, impact(1.25), B['brand'])
-add(FX, screech(.75), B['ship'] - .35, .9, -.4); add(FX, screech(.8), B['sea'] - .4, .9, .4)
+if not CALM: add(FX, screech(.75), B['ship'] - .35, .9, -.4); add(FX, screech(.8), B['sea'] - .4, .9, .4)
+else: add(FX, whoosh(.6), B['ship'] - .3, .6, -.3); add(FX, whoosh(.6), B['sea'] - .3, .6, .3)
 for k_, g in (('cut2', .5), ('team', .6), ('team2', .45), ('team3', .45), ('calc', .45), ('auction', .55), ('oman', .55), ('yard', .55), ('yard2', .45)):
     if k_ in B: add(FX, whoosh(.5), B[k_] - .25, g, .3)
 add(FX, impact(.9), B['gavel']); add(FX, impact(.7), B['pin'] + .1)
 add(FX, riser(1.0), B['close'] - 1.0, .8); add(FX, impact(1.2), B['close'] + .35)
-add(FX, impact(.8), DUR - 1.6); add(FX, blowoff(.7), DUR - 1.55, .9)
+add(FX, impact(.8), DUR - 1.6)
+if not CALM: add(FX, blowoff(.7), DUR - 1.55, .9)
 
 kd = lp(np.abs(DRM).sum(0), 25); duck = 1 - .45 * np.clip(kd / (kd.max() + 1e-9) * 3, 0, 1)
-mix = DRM * 1.0 + BAS * duck * 1.05 + SYN * .7 + ENG * .85 + FX * .8
-mix /= np.max(np.abs(mix)) + 1e-9; mix = np.tanh(mix * 1.7) / np.tanh(1.7)
+if CALM:   # warm pad under everything, chords follow the bass roots
+    def pad(freqs, dur):
+        n = int(dur * SR); t = t_(n); x = sum(np.sin(2 * np.pi * f * (1 + d) * t) for f in freqs for d in (-.003, .003)) / (2 * len(freqs))
+        return x * np.minimum(1, t / .6) * np.minimum(1, (dur - t) / .6) * .5
+    for k, t in grid(0, DUR - 1.0, 4 * BEAT):
+        r = ROOT[k % 4]; add(SYN, pad([f / 2 * semi(r) for f in CH[0]], 4 * BEAT + .6), t, .9)
+    mix = DRM * .7 + BAS * duck * .8 + SYN * 1.0 + FX * .55
+    mix /= np.max(np.abs(mix)) + 1e-9; mix = np.tanh(mix * 1.1) / np.tanh(1.1)
+else:
+    mix = DRM * 1.0 + BAS * duck * 1.05 + SYN * .7 + ENG * .85 + FX * .8
+    mix /= np.max(np.abs(mix)) + 1e-9; mix = np.tanh(mix * 1.7) / np.tanh(1.7)
 fo = int(1.0 * SR); mix[:, -fo:] *= np.linspace(1, 0, fo)
 pcm = (mix.T * .9 * 32767).astype(np.int16)
 with wave.open(sys.argv[2], 'wb') as w:

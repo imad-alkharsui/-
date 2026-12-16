@@ -216,7 +216,7 @@ svg{overflow:visible}
   <div id="grain"></div><div id="vig"></div><div id="flash"></div>
   <div id="dbg"><button id="dPlay">Pause</button><input id="dScrub" type="range" min="0" max="1000" value="0"><span id="dClock">0.00s</span></div>
 </div>
-<audio id="vo" src="assets/mix-drive.m4a" preload="auto"></audio>
+<audio id="vo" src="assets/mix-calm.m4a" preload="auto"></audio>
 <script src="assets/gsap/gsap.min.js"></script>
 <script src="assets/gsap/CustomEase.min.js"></script>
 <script src="assets/drive.js"></script>
@@ -240,7 +240,7 @@ line('t2','كيف وصلت|من *أمريكا إلى *عُمان؟','l',220).sty
 line('t3','فريق يتابع|*ويعمل','l',220);
 line('t4','*يحسب السيارة|ويستخرج *التقارير','l',250).style.fontSize='92px';
 line('t5','*ويشحن السيارة','l',300);
-line('t6','موجود عشان *يساعدك','m',1400).style.fontSize='104px';
+line('t6','موجود عشان *يساعدك','m',1400).style.fontSize='84px';
 line('t6b','من أمريكا إلى عُمان','s',1580);
 line('t7','اختيار السيارة|وشرائها من *المزادات','m',230);
 line('t8','إجراءات *الشحن','l',220);
@@ -257,9 +257,7 @@ CONTACT.forEach((d,i)=>d.style.top=(1392+i*138)+'px');
 line('t12','@sya_cars','s',CONTACT.length?1392+CONTACT.length*138+12:1660).style.direction='ltr';
 
 /* type system: each line gets its own face and entrance */
-const TYPE={t1:['Cairo','fly'],tB:['Cairo','flip'],t2:['Reem Kufi','flip'],tA:['Lalezar','slam'],t3:['Lalezar','stretch'],t4:['Cairo','fly'],
-  t5:['Rakkas','slam'],t6:['Aref Ruqaa','drop'],t6b:['Cairo','flip'],t7:['Reem Kufi','flip'],t8:['Lalezar','stretch'],t8b:['Cairo','flip'],
-  t9:['Rakkas','slam'],t10:['Lalezar','stretch'],t11:['Cairo','fly'],t12:['Orbitron','flip']};
+const TYPE={};['t1','tB','tA','t2','t3','t4','t5','t6','t6b','t7','t8','t8b','t9','t10','t11','t12'].forEach(id=>TYPE[id]=['Cairo','zoom']);
 const WGT={'Lalezar':400,'Rakkas':400,'Reem Kufi':700,'Aref Ruqaa':700,'Orbitron':700,'Cairo':900};
 for(const id in TYPE){const e=document.getElementById(id);if(!e)continue;e.style.fontFamily=`'${TYPE[id][0]}','Cairo',sans-serif`;e.style.fontWeight=WGT[TYPE[id][0]];e.dataset.fx=TYPE[id][1];}
 gsap.registerPlugin(CustomEase);CustomEase.create('launch','M0,0 C0.08,0.6 0.18,1.08 0.42,1.02 0.62,0.98 0.8,1 1,1');
@@ -272,6 +270,7 @@ function say(t,sel,{stagger=.08}={}){const el=$(sel),ws=el.querySelectorAll('.w'
   else if(fx==='slam'){tl.fromTo(ws,{opacity:0,scale:4.2,filter:'blur(22px)'},{...end,duration:.32,ease:'back.out(2.2)'},t);SHAKES.push([t+.25+stagger*(ws.length-1),12]);}
   else if(fx==='stretch')tl.fromTo(ws,{opacity:0,scaleX:3.4,scaleY:.25,filter:'blur(10px)'},{...end,duration:.5,ease:'expo.out'},t);
   else if(fx==='drop')tl.fromTo(ws,{opacity:0,y:-380,rotationZ:d*12,filter:'blur(10px)'},{...end,duration:.8,ease:'bounce.out'},t);
+  else if(fx==='zoom')tl.fromTo(ws,{opacity:0,scale:2.8,filter:'blur(16px)'},{...end,duration:.55,ease:'expo.out'},t);
   else tl.fromTo(ws,{opacity:0,x:d*520,y:80,z:-300,rotationY:d*-80,rotationZ:d*-10,scale:2.2,filter:'blur(18px)'},{...end,duration:.6,ease:'expo.out'},t);
   tl.fromTo(el,{scale:1},{scale:1.07,duration:3,ease:'none',immediateRender:false},t);
   const acc=el.querySelectorAll('.acc');if(acc.length)tl.fromTo(acc,{'--hb':0,color:'#ff1f3d'},{'--hb':1,color:'#ffffff',duration:.35,ease:'expo.inOut',stagger:.08,immediateRender:false},t+.35+stagger*(ws.length-1));
