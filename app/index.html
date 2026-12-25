@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نظام إدارة تجارة السيارات</title>
+<meta name="claude:search" content="نظام محاسبة وإدارة لتجارة السيارات المستوردة من المزادات: تسجيل السيارات برقم اللوت والشاصي، تكاليف الشراء والشحن والجمارك، التصليح، المستثمرين ومبالغهم، العملاء، تتبع الشحن البحري، والمالية. صلاحيات لكل قسم لأفراد الفريق، وأزرار واتساب جاهزة لإرسال التحديثات. واجهة عربية بلون رمادي ألمنيوم مع لمسة برتقالية، تشبه لوحة تحكم أو برنامج ERP صغير.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--card:light-dark(#ffffff,#1d1e21);--ink:light-dark(#0b0b0c,#f0f0f1);--mute:light-dark(#5b5e65,#9b9ea5);--line:light-dark(#d2d4d8,#2d2f34);--soft:light-dark(#f4f4f5,#232428);--acc:#ff4f00;--ok:light-dark(#0b7a3b,#4cd17f);--bad:light-dark(#c4161c,#ff6b6b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Arabic","Geist",system-ui,sans-serif;overflow-x:clip}
+.n,.num{font-family:"Geist","IBM Plex Sans Arabic",sans-serif;font-variant-numeric:tabular-nums}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+a{color:inherit}
+header{background:#0b0b0c;color:#f0f0f1}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.top{display:flex;align-items:center;gap:12px;padding:14px 0;flex-wrap:wrap}
+.brand{font-weight:700;font-size:20px;display:flex;align-items:center;gap:10px}
+.brand i{width:14px;height:14px;background:var(--acc);border-radius:50%;display:inline-block}
+.sp{flex:1}
+.chip{font-size:13px;padding:4px 10px;border-radius:99px;background:#232428;color:#cfd0d3}
+.chip.warn{background:var(--acc);color:#fff}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-bottom:0}
+nav a{flex:none;text-decoration:none;color:#b9bbbf;padding:10px 14px;border-bottom:3px solid transparent;font-size:15px;min-height:44px;display:flex;align-items:center;gap:6px}
+nav a.on{color:#fff;border-color:var(--acc)}
+nav a b{background:var(--acc);color:#fff;font-size:11px;border-radius:99px;padding:0 6px;font-family:Geist}
+main{padding:24px 0 80px}
+h1{font-size:clamp(28px,4.5vw,46px);line-height:1.08;margin:0 0 6px;font-weight:700}
+h2{font-size:22px;margin:28px 0 12px}
+h3{font-size:17px;margin:0 0 8px}
+.sub{color:var(--mute);margin:0 0 20px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.kpi .v{font-size:clamp(24px,3vw,32px);font-weight:700;line-height:1.1}
+.kpi .l{color:var(--mute);font-size:14px}
+.kpi .d{font-size:13px;color:var(--mute);margin-top:4px}
+.acc{color:var(--acc)}.ok{color:var(--ok)}.bad{color:var(--bad)}.mute{color:var(--mute)}
+button,.btn{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:9px 14px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+button.pri,.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:500}
+button.dark{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.sm,.btn.sm{min-height:36px;padding:5px 10px;font-size:14px}
+.wa{background:#1f9e55;border-color:#1f9e55;color:#fff}
+button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input,select,textarea{font:inherit;font-size:16px;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:44px}
+input:disabled,select:disabled,textarea:disabled{background:var(--soft);color:var(--mute)}
+textarea{min-height:90px;resize:vertical}
+label{display:block;font-size:14px;color:var(--mute);margin-bottom:4px}
+.fg{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 14px}
+legend{padding:0 6px;font-weight:700}
+.full{grid-column:1/-1}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+th,td{padding:10px 12px;text-align:start;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:13px;color:var(--mute);font-weight:500;background:var(--soft);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td .t{font-weight:500}td .s{font-size:13px;color:var(--mute)}
+.tag{display:inline-block;font-size:13px;padding:2px 9px;border-radius:99px;background:var(--soft);border:1px solid var(--line);white-space:nowrap}
+.tag.o{background:var(--acc);color:#fff;border-color:var(--acc)}
+.tag.g{color:var(--ok)}
+.bar{height:10px;background:var(--soft);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc)}
+.brow{display:grid;grid-template-columns:8em minmax(0,1fr) 7em;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.pipe{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));border-top:2px solid var(--ink);margin-top:18px}
+.pipe div{padding:10px 4px 0;border-inline-start:1px solid var(--line);position:relative;text-align:center;cursor:pointer}
+.pipe div::before{content:"";position:absolute;top:-8px;inset-inline-start:-1px;width:1px;height:8px;background:var(--ink)}
+.pipe .c{font-family:Geist;font-size:clamp(20px,3vw,34px);font-weight:700;line-height:1}
+.pipe .c.z{color:var(--line)}
+.pipe .k{font-size:12px;color:var(--mute);line-height:1.3;margin-top:4px}
+.pipe .hot .c{color:var(--acc)}
+.hero{display:grid;gap:20px;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:end}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.pipe{grid-template-columns:repeat(5,minmax(0,1fr));row-gap:14px}}
+.banner{background:var(--acc);color:#fff;border-radius:14px;padding:14px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.banner button{background:#fff;color:#0b0b0c;border-color:#fff}
+.note{font-size:13px;color:var(--mute)}
+.empty{padding:28px;text-align:center;color:var(--mute);background:var(--card);border:1px dashed var(--line);border-radius:14px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:flex-start;justify-content:center;padding:4vh 12px;z-index:50;overflow-y:auto}
+.md{background:var(--bg);border-radius:16px;width:min(860px,100%);padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.md h2{margin-top:0}
+.toast{position:fixed;bottom:18px;inset-inline-start:50%;transform:translateX(50%);background:#0b0b0c;color:#fff;padding:10px 16px;border-radius:10px;z-index:60;font-size:15px}
+.log li{padding:8px 0;border-bottom:1px solid var(--line);font-size:14px;list-style:none}
+.log{padding:0;margin:0}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.toolbar input,.toolbar select{width:auto;flex:1 1 180px}
+.mem{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-size:12px}.stack td:empty{display:none}.brow{grid-template-columns:6em minmax(0,1fr) 5.5em}}
+@media(prefers-reduced-motion:no-preference){.toast{animation:up .2s}@keyframes up{from{opacity:0;transform:translate(50%,8px)}}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="top"><div class="brand"><i></i><span id="brand">إدارة تجارة السيارات</span></div><span class="sp"></span><span class="chip" id="sync">جارٍ الاتصال…</span><span class="chip" id="who"></span></div>
+  <nav id="nav"></nav>
+</div></header>
+<main class="wrap" id="view"><p class="sub">جارٍ تحميل البيانات…</p></main>
+<div id="modal"></div>
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const pd=s=>s?new Date(s+'T00:00'):null;
+const num=v=>{const n=parseFloat(v);return isFinite(n)?n:0};
+const fmt=(n,d=3)=>(Math.round(num(n)*1000)/1000).toLocaleString('en-US',{maximumFractionDigits:d});
+const omr=n=>fmt(n)+' ر.ع';
+const usd=n=>'$'+fmt(n,0);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const safeUrl=u=>/^https:\/\//i.test(u||'')?u:'';
+
+const STATUS=['تم الشراء','في الطريق للميناء','في ميناء التحميل','على السفينة','وصلت الميناء','تخليص جمركي','في الورشة','جاهزة للبيع','مباعة','مسلّمة'];
+const MOVING=STATUS.slice(1,6);
+const LINES={'Maersk':'https://www.maersk.com/tracking/{c}','MSC':'https://www.msc.com/en/track-a-shipment?agencyPath=msc&trackingNumber={c}','CMA CGM':'https://www.cma-cgm.com/ebusiness/tracking/search?SearchBy=Container&Reference={c}','Hapag-Lloyd':'https://www.hapag-lloyd.com/en/online-business/track/track-by-container-solution.html?container={c}','ONE':'https://ecomm.one-line.com/one-ecom/manage-shipment/cargo-tracking?trakNoParam={c}','COSCO':'https://elines.coscoshipping.com/ebusiness/cargoTracking?trackingType=CONTAINER&number={c}','Evergreen':'https://ct.shipmentlink.com/servlet/TDB1_CargoTracking.do','أخرى':''};
+const SECS=[['dash','لوحة التحكم'],['cars','السيارات'],['shipping','الشحن والتتبع'],['repairs','التصليح'],['customers','العملاء'],['investors','المستثمرون'],['finance','المالية'],['notify','الإشعارات'],['admin','الإدارة']];
+const PERM_SECS=[['cars','السيارات'],['shipping','الشحن'],['repairs','التصليح'],['customers','العملاء'],['investors','المستثمرون'],['finance','المالية'],['admin','الإدارة']];
+
+const F={
+ cars:[
+  {k:'lot',l:'رقم اللوت',g:'بيانات السيارة'},{k:'vin',l:'رقم الشاصي (VIN)',g:'بيانات السيارة'},
+  {k:'year',l:'السنة',t:'number',g:'بيانات السيارة'},{k:'make',l:'الشركة',g:'بيانات السيارة'},{k:'model',l:'الموديل',g:'بيانات السيارة'},{k:'color',l:'اللون',g:'بيانات السيارة'},
+  {k:'source',l:'المصدر',t:'select',o:['Copart','IAAI','موقعنا','أخرى'],g:'بيانات السيارة'},{k:'status',l:'الحالة',t:'select',o:STATUS,g:'بيانات السيارة'},
+  {k:'customerId',l:'العميل',t:'ref',r:'customers',g:'بيانات السيارة'},{k:'investorId',l:'المستثمر الممول',t:'ref',r:'investors',g:'بيانات السيارة'},
+  {k:'buyDate',l:'تاريخ الشراء',t:'date',g:'التكاليف'},{k:'buyUSD',l:'سعر الشراء ($)',t:'number',g:'التكاليف'},{k:'feesUSD',l:'رسوم المزاد ($)',t:'number',g:'التكاليف'},
+  {k:'inlandUSD',l:'النقل الداخلي ($)',t:'number',g:'التكاليف'},{k:'shipUSD',l:'الشحن البحري ($)',t:'number',g:'التكاليف'},{k:'customsOMR',l:'الجمارك والتخليص (ر.ع)',t:'number',g:'التكاليف'},
+  {k:'salePrice',l:'سعر البيع (ر.ع)',t:'number',g:'التكاليف'},{k:'saleDate',l:'تاريخ البيع',t:'date',g:'التكاليف'},
+  {k:'line',l:'الخط الملاحي',t:'select',o:Object.keys(LINES),g:'الشحن',s:'shipping'},{k:'container',l:'رقم الحاوية',g:'الشحن',s:'shipping'},
+  {k:'booking',l:'رقم الحجز',g:'الشحن',s:'shipping'},{k:'bl',l:'رقم البوليصة (B/L)',g:'الشحن',s:'shipping'},{k:'loadPort',l:'ميناء التحميل',g:'الشحن',s:'shipping'},
+  {k:'destPort',l:'ميناء الوصول',g:'الشحن',s:'shipping'},{k:'eta',l:'تاريخ الوصول المتوقع',t:'date',g:'الشحن',s:'shipping'},{k:'trackNote',l:'آخر تحديث للتتبع',g:'الشحن',s:'shipping'},
+  {k:'notes',l:'ملاحظات',t:'textarea',g:'ملاحظات'}],
+ repairs:[{k:'carId',l:'السيارة',t:'ref',r:'cars'},{k:'date',l:'التاريخ',t:'date'},{k:'workshop',l:'الورشة / الفني'},{k:'status',l:'الحالة',t:'select',o:['قيد العمل','بانتظار قطع','منتهي']},
+  {k:'parts',l:'قطع الغيار (ر.ع)',t:'number'},{k:'labor',l:'أجرة العمل (ر.ع)',t:'number'},{k:'desc',l:'وصف التصليح',t:'textarea'}],
+ customers:[{k:'name',l:'اسم العميل'},{k:'phone',l:'رقم الواتساب',t:'tel'},{k:'city',l:'المدينة'},{k:'notes',l:'ملاحظات',t:'textarea'}],
+ investors:[{k:'name',l:'اسم المستثمر'},{k:'phone',l:'رقم الواتساب',t:'tel'},{k:'share',l:'نسبة الربح المتفق عليها (%)',t:'number'},{k:'notes',l:'ملاحظات',t:'textarea'}],
+ investments:[{k:'investorId',l:'المستثمر',t:'ref',r:'investors'},{k:'date',l:'التاريخ',t:'date'},{k:'kind',l:'نوع الحركة',t:'select',o:['إيداع','سحب','أرباح مدفوعة']},{k:'amount',l:'المبلغ (ر.ع)',t:'number'},{k:'note',l:'ملاحظة',t:'textarea'}],
+ transactions:[{k:'date',l:'التاريخ',t:'date'},{k:'kind',l:'النوع',t:'select',o:['مصروف','دخل']},{k:'category',l:'البند',t:'select',o:['رواتب','إيجار','نقل','جمارك','تصليح','عمولات','تسويق','بيع سيارة','دخل آخر','أخرى']},
+  {k:'amount',l:'المبلغ (ر.ع)',t:'number'},{k:'carId',l:'مرتبط بسيارة (اختياري)',t:'ref',r:'cars'},{k:'note',l:'البيان',t:'textarea'}]};
+const NAMES={cars:'سيارة',repairs:'تصليح',customers:'عميل',investors:'مستثمر',investments:'حركة مستثمر',transactions:'حركة مالية'};
+const SEC_OF={cars:'cars',repairs:'repairs',customers:'customers',investors:'investors',investments:'investors',transactions:'finance'};
+const COLS=Object.keys(F);
+
+const D={};COLS.forEach(c=>D[c]=new Map());
+let settings={company:'إدارة تجارة السيارات',rate:0.385,trackUrl:'',ownerPhone:'',freq:'weekly',weekday:'6'};
+let team={members:{}};let notifyMeta={lastSent:0,lastCustomer:0};let logs=[];
+let db=null,user=null,me=null,owner=false,canWrite=true,local=false,names={};
+let view=(location.hash||'#dash').slice(1);if(!SECS.some(s=>s[0]===view))view='dash';
+let modal=null,filters={q:'',st:''};
+
+const toast=t=>{const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),2600)};
+const lvl=sec=>{if(owner||local)return 'edit';const m=team.members?.[me];const p=m?.perms?.[sec]||(sec==='admin'?'none':'view');return (!canWrite&&p==='edit')?'view':p};
+const canEdit=sec=>lvl(sec)==='edit';
+const canSee=sec=>sec==='dash'||sec==='notify'||lvl(sec)!=='none';
+const nm=id=>names[id]||'عضو';
+
+const carLabel=c=>c?[c.year,c.make,c.model].filter(Boolean).join(' ')+(c.lot?' · لوت '+c.lot:''):'—';
+const label=(col,o)=>!o?'—':col==='cars'?carLabel(o):col==='investments'?`${o.kind||''} ${omr(o.amount)} — ${D.investors.get(o.investorId)?.name||''}`:col==='transactions'?`${o.category||o.kind||''} ${omr(o.amount)}`:col==='repairs'?`${(o.desc||'تصليح').slice(0,40)} — ${carLabel(D.cars.get(o.carId))}`:(o.name||'—');
+const list=col=>[...D[col].values()];
+const repairsOf=id=>list('repairs').filter(r=>r.carId===id);
+const repairCost=r=>num(r.parts)+num(r.labor);
+const carCost=c=>{const usdSum=num(c.buyUSD)+num(c.feesUSD)+num(c.inlandUSD)+num(c.shipUSD);
+  const rep=repairsOf(c.id).reduce((a,r)=>a+repairCost(r),0);
+  const ex=list('transactions').filter(t=>t.carId===c.id&&t.kind==='مصروف').reduce((a,t)=>a+num(t.amount),0);
+  return usdSum*num(settings.rate||0.385)+num(c.customsOMR)+rep+ex};
+const carProfit=c=>num(c.salePrice)?num(c.salePrice)-carCost(c):null;
+const sold=c=>c.status==='مباعة'||c.status==='مسلّمة';
+const daysTo=s=>{const d=pd(s);if(!d)return null;const t=pd(today());return Math.round((d-t)/864e5)};
+const trackLink=c=>{const tpl=LINES[c.line]||'';return c.container&&tpl?tpl.replace('{c}',encodeURIComponent(c.container)):''};
+const companyTrack=c=>{const t=safeUrl(settings.trackUrl);return t?t.replace('{vin}',encodeURIComponent(c.vin||'')).replace('{lot}',encodeURIComponent(c.lot||'')):''};
+const auctionLink=c=>!c.lot?'':c.source==='Copart'?'https://www.copart.com/lot/'+encodeURIComponent(c.lot):c.source==='IAAI'?'https://www.iaai.com/Search?Keyword='+encodeURIComponent(c.lot):'';
+const wa=(phone,text)=>{let p=String(phone||'').replace(/\D/g,'');if(p.startsWith('00'))p=p.slice(2);if(p.length===8)p='968'+p;return 'https://wa.me/'+p+'?text='+encodeURIComponent(text)};
+const invStats=id=>{const m=list('investments').filter(x=>x.investorId===id);const s=k=>m.filter(x=>x.kind===k).reduce((a,x)=>a+num(x.amount),0);
+  const dep=s('إيداع'),wd=s('سحب'),pr=s('أرباح مدفوعة');const cars=list('cars').filter(c=>c.investorId===id);
+  const inCars=cars.filter(c=>!sold(c)).reduce((a,c)=>a+carCost(c),0);const earned=cars.filter(sold).reduce((a,c)=>a+(carProfit(c)||0),0);
+  return {dep,wd,pr,bal:dep-wd,cars,inCars,earned,moves:m.sort((a,b)=>(b.date||'').localeCompare(a.date||''))}};
+
+/* ---------- navigation ---------- */
+function nav(){const due=notifyDue();
+  $('nav').innerHTML=SECS.filter(s=>canSee(s[0])).map(([k,l])=>`<a href="#${k}" class="${k===view?'on':''}">${l}${k==='notify'&&due?'<b>'+due+'</b>':''}</a>`).join('');
+  $('brand').textContent=settings.company||'إدارة تجارة السيارات'}
+addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(SECS.some(s=>s[0]===v)){view=v;filters={q:'',st:''};render();scrollTo(0,0)}});
+
+/* ---------- views ---------- */
+function kpi(l,v,d=''){return `<div class="card kpi"><div class="l">${l}</div><div class="v num">${v}</div>${d?`<div class="d">${d}</div>`:''}</div>`}
+function changesSince(t){return logs.filter(l=>l.at>t)}
+function notifyDue(){if(settings.freq==='off')return 0;const ch=changesSince(notifyMeta.lastSent||0).length;if(!ch)return 0;
+  const last=new Date(notifyMeta.lastSent||0),now=new Date();
+  if(settings.freq==='instant')return ch;
+  if(settings.freq==='daily')return last.toDateString()!==now.toDateString()?ch:0;
+  return (now-last>6*864e5||(now.getDay()==+settings.weekday&&last.toDateString()!==now.toDateString()))?ch:0}
+
+function vDash(){const cars=list('cars');const stock=cars.filter(c=>!sold(c));const moving=cars.filter(c=>MOVING.includes(c.status));
+  const soon=moving.filter(c=>{const d=daysTo(c.eta);return d!==null&&d>=0&&d<=7});
+  const cap=list('investors').reduce((a,i)=>a+invStats(i.id).bal,0);
+  const stockCost=stock.reduce((a,c)=>a+carCost(c),0);
+  const soldCars=cars.filter(c=>sold(c)&&num(c.salePrice));const prof=soldCars.reduce((a,c)=>a+carProfit(c),0);
+  const tx=list('transactions');const inc=tx.filter(t=>t.kind==='دخل').reduce((a,t)=>a+num(t.amount),0);const exp=tx.filter(t=>t.kind==='مصروف'&&!t.carId).reduce((a,t)=>a+num(t.amount),0);
+  const net=prof+inc-exp;const reps=list('repairs').filter(r=>r.status!=='منتهي');
+  const due=notifyDue();
+  const head=cars.length?(soon.length?`${soon.length} ${soon.length===1?'سيارة تصل':'سيارات تصل'} خلال 7 أيام`:`${moving.length} في الطريق · ${stock.length} في المخزون`):'ابدأ بتسجيل أول سيارة';
+  const counts=STATUS.map(s=>cars.filter(c=>c.status===s).length);
+  return `${due?`<div class="banner"><b>حان وقت إرسال التحديثات:</b> ${due} تغيير جديد منذ آخر إرسال<span class="sp"></span><button data-a="go" data-v="notify">افتح الإشعارات</button></div>`:''}
+  <div class="hero"><div><h1>${esc(head)}</h1><p class="sub">صافي الربح حتى الآن <b class="num ${net<0?'bad':'acc'}">${omr(net)}</b> · ${cars.length} سيارة مسجلة</p></div>
+  <div class="row" style="justify-content:flex-end">${canEdit('cars')?'<button class="pri" data-a="add" data-c="cars">+ سيارة جديدة</button>':''}${canEdit('finance')?'<button data-a="add" data-c="transactions">+ حركة مالية</button>':''}</div></div>
+  <div class="card" style="margin:18px 0"><h3>مسار السيارات</h3><div class="pipe" style="--n:${STATUS.length}">${STATUS.map((s,i)=>`<div data-a="pipe" data-s="${esc(s)}" class="${MOVING.includes(s)&&counts[i]?'hot':''}"><div class="c ${counts[i]?'':'z'}">${counts[i]}</div><div class="k">${s}</div></div>`).join('')}</div></div>
+  <div class="grid">${kpi('رأس مال المستثمرين',omr(cap),list('investors').length+' مستثمر')}${kpi('تكلفة المخزون الحالي',omr(stockCost),stock.length+' سيارة غير مباعة')}${kpi('أرباح السيارات المباعة',omr(prof),soldCars.length+' سيارة مباعة')}${kpi('تصليحات مفتوحة',reps.length,omr(reps.reduce((a,r)=>a+repairCost(r),0))+' تكلفة حتى الآن')}</div>
+  <div class="grid" style="margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))">
+   <div class="card"><h3>تصل قريباً</h3>${moving.length?`<table><tbody>${moving.sort((a,b)=>(a.eta||'9').localeCompare(b.eta||'9')).slice(0,6).map(c=>{const d=daysTo(c.eta);return `<tr><td><div class="t">${esc(carLabel(c))}</div><div class="s">${esc(c.status)}${c.line?' · '+esc(c.line):''}</div></td><td class="num" style="text-align:end">${d===null?'<span class="mute">بدون تاريخ</span>':d<0?'<span class="bad">متأخرة '+(-d)+' يوم</span>':d===0?'<b class="acc">اليوم</b>':'بعد '+d+' يوم'}</td></tr>`}).join('')}</tbody></table>`:'<p class="mute">لا توجد سيارات في الطريق.</p>'}</div>
+   <div class="card"><h3>آخر التغييرات</h3>${logs.length?`<ul class="log">${logs.slice(0,7).map(l=>`<li>${esc(l.text)} <span class="note">— ${esc(nm(l.by))}، ${new Date(l.at).toLocaleString('ar-OM',{dateStyle:'short',timeStyle:'short'})}</span></li>`).join('')}</ul>`:'<p class="mute">لا تغييرات بعد.</p>'}</div>
+  </div>`}
+
+function toolbar(withStatus,extra=''){return `<div class="toolbar"><input id="q" type="search" placeholder="بحث…" value="${esc(filters.q)}" aria-label="بحث">${withStatus?`<select id="st" aria-label="الحالة"><option value="">كل الحالات</option>${STATUS.map(s=>`<option ${filters.st===s?'selected':''}>${s}</option>`).join('')}</select>`:''}${extra}</div>`}
+const match=(o)=>{const q=filters.q.trim().toLowerCase();if(!q)return true;return Object.values(o).some(v=>String(v??'').toLowerCase().includes(q))};
+const actions=(col,id,sec)=>canEdit(sec)?`<button class="sm" data-a="edit" data-c="${col}" data-id="${esc(id)}">تعديل</button>`:`<button class="sm" data-a="edit" data-c="${col}" data-id="${esc(id)}">عرض</button>`;
+
+function vCars(){const all=list('cars');const cars=all.filter(c=>match({...c,cust:label('customers',D.customers.get(c.customerId))})&&(!filters.st||c.status===filters.st)).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+  return `<h1>السيارات</h1><p class="sub">${all.length} سيارة · التكلفة تشمل الشراء والرسوم والنقل والشحن (بسعر صرف ${fmt(settings.rate)}) والجمارك والتصليح والمصاريف المرتبطة.</p>
+  ${toolbar(true,canEdit('cars')?'<button class="pri" data-a="add" data-c="cars">+ سيارة</button><button data-a="import">استيراد من المزاد</button>':'')}
+  ${cars.length?`<div class="scroll"><table class="stack"><thead><tr><th>السيارة</th><th>الشاصي</th><th>الحالة</th><th>العميل</th><th>التكلفة</th><th>البيع / الربح</th><th></th></tr></thead><tbody>${cars.map(c=>{const p=carProfit(c);const al=auctionLink(c);return `<tr>
+   <td><div class="t">${esc(carLabel(c))}</div><div class="s">${esc(c.source||'')}${al?` · <a href="${esc(al)}" target="_blank" rel="noopener">صفحة المزاد</a>`:''}</div></td>
+   <td class="num">${esc(c.vin||'—')}</td><td><span class="tag ${MOVING.includes(c.status)?'o':sold(c)?'g':''}">${esc(c.status||'—')}</span></td>
+   <td>${esc(label('customers',D.customers.get(c.customerId)))}</td><td class="num">${omr(carCost(c))}</td>
+   <td class="num">${p===null?'<span class="mute">—</span>':`${omr(c.salePrice)}<div class="s ${p<0?'bad':'ok'}">${p<0?'خسارة ':'ربح '}${omr(Math.abs(p))}</div>`}</td>
+   <td>${actions('cars',c.id,'cars')}</td></tr>`}).join('')}</tbody></table></div>`:empty('لا توجد سيارات بهذا البحث.')}`}
+
+function vShipping(){const cars=list('cars').filter(c=>!sold(c)&&(c.container||c.line||MOVING.includes(c.status))).filter(match).sort((a,b)=>(a.eta||'9').localeCompare(b.eta||'9'));
+  return `<h1>الشحن والتتبع</h1><p class="sub">السيارات في الطريق مع رابط تتبع الخط الملاحي، ورسالة واتساب جاهزة للعميل.</p>${toolbar(false)}
+  ${cars.length?`<div class="scroll"><table class="stack"><thead><tr><th>السيارة</th><th>الحالة</th><th>الخط / الحاوية</th><th>الوصول</th><th>تتبع</th><th>العميل</th><th></th></tr></thead><tbody>${cars.map(c=>{const d=daysTo(c.eta);const tl=trackLink(c);const cu=D.customers.get(c.customerId);return `<tr>
+   <td><div class="t">${esc(carLabel(c))}</div><div class="s">${esc(c.trackNote||'')}</div></td><td><span class="tag o">${esc(c.status||'—')}</span></td>
+   <td><div>${esc(c.line||'—')}</div><div class="s num">${esc(c.container||'')}</div></td>
+   <td class="num">${c.eta?esc(c.eta):'—'}<div class="s">${d===null?'':d<0?'متأخرة '+(-d)+' يوم':d===0?'اليوم':'بعد '+d+' يوم'}</div></td>
+   <td>${tl?`<a class="btn sm" href="${esc(tl)}" target="_blank" rel="noopener">تتبع ${esc(c.line)}</a>`:c.line==='Evergreen'&&c.container?`<a class="btn sm" href="${esc(LINES.Evergreen)}" target="_blank" rel="noopener">موقع Evergreen</a>`:'<span class="mute">—</span>'}</td>
+   <td>${cu?`<a class="btn sm wa" href="${esc(wa(cu.phone,custMsg(cu)))}" target="_blank" rel="noopener">واتساب ${esc(cu.name)}</a>`:'<span class="mute">بدون عميل</span>'}</td>
+   <td>${canEdit('shipping')?`<button class="sm" data-a="edit" data-c="cars" data-id="${esc(c.id)}" data-g="الشحن">تحديث</button>`:''}</td></tr>`}).join('')}</tbody></table></div>`:empty('لا توجد سيارات في الشحن حالياً. أضف رقم الحاوية والخط الملاحي من صفحة السيارة.')}`}
+
+function custMsg(cu){const cars=list('cars').filter(c=>c.customerId===cu.id&&c.status!=='مسلّمة');
+  return `السلام عليكم ${cu.name}،\nتحديث سياراتك من ${settings.company}:\n`+(cars.length?cars.map(c=>{const ct=companyTrack(c);const tl=trackLink(c);
+   return `• ${carLabel(c)}${c.vin?' (شاصي '+c.vin+')':''}\n  الحالة: ${c.status||'—'}${c.eta?'\n  الوصول المتوقع: '+c.eta:''}${c.trackNote?'\n  '+c.trackNote:''}${ct?'\n  تتبع: '+ct:tl?'\n  تتبع الحاوية: '+tl:''}`}).join('\n'):'لا توجد سيارات قيد التنفيذ حالياً.')+'\nشكراً لثقتكم.'}
+
+function vRepairs(){const reps=list('repairs').filter(r=>match({...r,car:carLabel(D.cars.get(r.carId))})).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+  const open=reps.filter(r=>r.status!=='منتهي');
+  return `<h1>التصليح</h1><p class="sub">${open.length} تصليح مفتوح · إجمالي التكلفة ${omr(reps.reduce((a,r)=>a+repairCost(r),0))}. التكلفة تنضاف تلقائياً لتكلفة السيارة.</p>
+  ${toolbar(false,canEdit('repairs')?'<button class="pri" data-a="add" data-c="repairs">+ تصليح</button>':'')}
+  ${reps.length?`<table class="stack"><thead><tr><th>السيارة</th><th>الوصف</th><th>الورشة</th><th>الحالة</th><th>التكلفة</th><th></th></tr></thead><tbody>${reps.map(r=>`<tr><td><div class="t">${esc(carLabel(D.cars.get(r.carId)))}</div><div class="s num">${esc(r.date||'')}</div></td><td>${esc(r.desc||'')}</td><td>${esc(r.workshop||'—')}</td><td><span class="tag ${r.status==='منتهي'?'g':'o'}">${esc(r.status||'—')}</span></td><td class="num">${omr(repairCost(r))}<div class="s">قطع ${fmt(r.parts)} · عمل ${fmt(r.labor)}</div></td><td>${actions('repairs',r.id,'repairs')}</td></tr>`).join('')}</tbody></table>`:empty('لا توجد تصليحات مسجلة.')}`}
+
+function vCustomers(){const cs=list('customers').filter(match).sort((a,b)=>(a.name||'').localeCompare(b.name||'','ar'));
+  return `<h1>العملاء</h1><p class="sub">أرسل لكل عميل حالة سياراته ورابط التتبع على الواتساب بضغطة.</p>${toolbar(false,canEdit('customers')?'<button class="pri" data-a="add" data-c="customers">+ عميل</button>':'')}
+  ${cs.length?`<table class="stack"><thead><tr><th>العميل</th><th>الواتساب</th><th>السيارات</th><th></th></tr></thead><tbody>${cs.map(cu=>{const cars=list('cars').filter(c=>c.customerId===cu.id);return `<tr><td><div class="t">${esc(cu.name)}</div><div class="s">${esc(cu.city||'')}</div></td><td class="num">${esc(cu.phone||'—')}</td><td>${cars.map(c=>`<div class="s">${esc(carLabel(c))} — ${esc(c.status||'')}</div>`).join('')||'<span class="mute">—</span>'}</td><td><div class="row"><a class="btn sm wa" href="${esc(wa(cu.phone,custMsg(cu)))}" target="_blank" rel="noopener">إرسال التحديث</a>${actions('customers',cu.id,'customers')}</div></td></tr>`}).join('')}</tbody></table>`:empty('لا يوجد عملاء بعد.')}`}
+
+function invMsg(i){const s=invStats(i.id);return `السلام عليكم ${i.name}،\nكشف حسابك لدى ${settings.company} حتى ${today()}:\n• الإيداعات: ${omr(s.dep)}\n• السحوبات: ${omr(s.wd)}\n• الأرباح المدفوعة: ${omr(s.pr)}\n• الرصيد: ${omr(s.bal)}\n• سيارات ممولة: ${s.cars.length} (منها ${s.cars.filter(c=>!sold(c)).length} قيد البيع)\n• أرباح السيارات المباعة: ${omr(s.earned)}${num(i.share)?' (نصيبك '+fmt(i.share)+'%: '+omr(s.earned*num(i.share)/100)+')':''}`}
+function vInvestors(){const inv=list('investors').filter(match);const tot=inv.reduce((a,i)=>a+invStats(i.id).bal,0);
+  return `<h1>المستثمرون</h1><p class="sub">إجمالي الأرصدة <b class="num acc">${omr(tot)}</b> · ${inv.length} مستثمر</p>
+  ${toolbar(false,canEdit('investors')?'<button class="pri" data-a="add" data-c="investors">+ مستثمر</button><button data-a="add" data-c="investments">+ إيداع / سحب</button>':'')}
+  ${inv.length?`<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))">${inv.map(i=>{const s=invStats(i.id);return `<div class="card"><div class="row"><h3 style="margin:0">${esc(i.name)}</h3><span class="sp"></span><span class="note num">${esc(i.phone||'')}</span></div>
+   <div class="kpi" style="margin:10px 0"><div class="l">الرصيد</div><div class="v num">${omr(s.bal)}</div></div>
+   <div class="brow" style="grid-template-columns:7em 1fr"><span class="mute">إيداعات</span><span class="num">${omr(s.dep)}</span></div>
+   <div class="brow" style="grid-template-columns:7em 1fr"><span class="mute">سحوبات</span><span class="num">${omr(s.wd)}</span></div>
+   <div class="brow" style="grid-template-columns:7em 1fr"><span class="mute">أرباح مدفوعة</span><span class="num">${omr(s.pr)}</span></div>
+   <div class="brow" style="grid-template-columns:7em 1fr"><span class="mute">في السيارات</span><span class="num">${omr(s.inCars)} · ${s.cars.length} سيارة</span></div>
+   <div class="brow" style="grid-template-columns:7em 1fr"><span class="mute">أرباح محققة</span><span class="num ok">${omr(s.earned)}${num(i.share)?' · نصيبه '+fmt(i.share)+'%':''}</span></div>
+   <div class="row" style="margin-top:10px"><a class="btn sm wa" href="${esc(wa(i.phone,invMsg(i)))}" target="_blank" rel="noopener">واتساب كشف الحساب</a><button class="sm" data-a="stmt" data-id="${esc(i.id)}">الحركات</button>${actions('investors',i.id,'investors')}</div></div>`}).join('')}</div>`:empty('لا يوجد مستثمرون بعد.')}`}
+
+function vFinance(){const tx=list('transactions').filter(t=>match({...t,car:carLabel(D.cars.get(t.carId))})).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+  const all=list('transactions');const inc=all.filter(t=>t.kind==='دخل').reduce((a,t)=>a+num(t.amount),0);const exp=all.filter(t=>t.kind==='مصروف').reduce((a,t)=>a+num(t.amount),0);
+  const cars=list('cars');const soldC=cars.filter(c=>sold(c)&&num(c.salePrice));const sales=soldC.reduce((a,c)=>a+num(c.salePrice),0);const cogs=soldC.reduce((a,c)=>a+carCost(c),0);
+  const genExp=all.filter(t=>t.kind==='مصروف'&&!t.carId).reduce((a,t)=>a+num(t.amount),0);
+  const net=sales-cogs+inc-genExp;
+  const cats={};all.filter(t=>t.kind==='مصروف').forEach(t=>cats[t.category||'أخرى']=(cats[t.category||'أخرى']||0)+num(t.amount));
+  const mx=Math.max(1,...Object.values(cats));
+  return `<h1>صافي الربح ${omr(net)}</h1><p class="sub">مبيعات السيارات ناقص تكلفتها، زائد الدخل الآخر، ناقص المصاريف العامة غير المرتبطة بسيارة.</p>
+  <div class="grid">${kpi('مبيعات السيارات',omr(sales),soldC.length+' سيارة')}${kpi('تكلفة السيارات المباعة',omr(cogs))}${kpi('دخل آخر',omr(inc))}${kpi('كل المصاريف',omr(exp),'منها عامة '+omr(genExp))}</div>
+  <div class="grid" style="margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))">
+   <div class="card"><h3>المصاريف حسب البند</h3>${Object.keys(cats).length?Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="brow"><span>${esc(k)}</span><div class="bar"><i style="width:${v/mx*100}%"></i></div><span class="num">${omr(v)}</span></div>`).join(''):'<p class="mute">لا مصاريف بعد.</p>'}</div>
+   <div class="card"><h3>ربح كل سيارة مباعة</h3>${soldC.length?soldC.slice(0,8).map(c=>{const p=carProfit(c);return `<div class="brow" style="grid-template-columns:minmax(0,1fr) 8em"><span>${esc(carLabel(c))}</span><span class="num ${p<0?'bad':'ok'}">${omr(p)}</span></div>`}).join(''):'<p class="mute">لا مبيعات بعد.</p>'}</div></div>
+  <h2>الحركات المالية</h2>${toolbar(false,canEdit('finance')?'<button class="pri" data-a="add" data-c="transactions">+ حركة</button>':'')}
+  ${tx.length?`<table class="stack"><thead><tr><th>التاريخ</th><th>البند</th><th>البيان</th><th>المبلغ</th><th></th></tr></thead><tbody>${tx.map(t=>`<tr><td class="num">${esc(t.date||'')}</td><td>${esc(t.category||'')}<div class="s">${t.carId?esc(carLabel(D.cars.get(t.carId))):''}</div></td><td>${esc(t.note||'')}</td><td class="num ${t.kind==='دخل'?'ok':''}">${t.kind==='دخل'?'+':'−'}${omr(t.amount)}</td><td>${actions('transactions',t.id,'finance')}</td></tr>`).join('')}</tbody></table>`:empty('لا توجد حركات.')}`}
+
+function teamMsg(ch){return `تحديثات ${settings.company} (${ch.length} تغيير):\n`+ch.slice(0,40).map(l=>`• ${l.text} — ${nm(l.by)}`).join('\n')+(ch.length>40?`\n… و${ch.length-40} غيرها`:'')}
+function vNotify(){const ch=changesSince(notifyMeta.lastSent||0);const mem=Object.entries(team.members||{}).filter(([,m])=>m.phone);
+  const rec=[...(settings.ownerPhone?[['owner',{phone:settings.ownerPhone,label:'أنا (المالك)'}]]:[]),...mem];
+  const cs=list('customers').filter(cu=>list('cars').some(c=>c.customerId===cu.id&&c.status!=='مسلّمة'));
+  const fr={off:'متوقفة',instant:'مع كل تغيير',daily:'يومياً',weekly:'أسبوعياً'}[settings.freq]||'';
+  return `<h1>${ch.length?ch.length+' تغيير لم يُرسل بعد':'كل التحديثات مُرسلة'}</h1><p class="sub">موعد التذكير: <b>${fr}</b>${settings.freq==='weekly'?' يوم '+['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'][+settings.weekday]:''}. آخر إرسال: ${notifyMeta.lastSent?new Date(notifyMeta.lastSent).toLocaleString('ar-OM',{dateStyle:'medium',timeStyle:'short'}):'لم يتم بعد'}. ${owner?'غيّر الموعد من «الإدارة».':''}</p>
+  <div class="card"><h3>إرسال للفريق</h3><p class="note">كل زر يفتح واتساب برسالة فيها ملخص التغييرات. اضغط إرسال في واتساب، وبعد ما تخلص اضغط «تم الإرسال».</p>
+   <div class="row">${rec.length?rec.map(([id,m])=>`<a class="btn wa" href="${esc(wa(m.phone,teamMsg(ch)))}" target="_blank" rel="noopener">${esc(m.label||nm(id))}</a>`).join(''):'<span class="mute">أضف أرقام الفريق من «الإدارة».</span>'}
+   <span class="sp"></span><button class="dark" data-a="sent" ${ch.length?'':'disabled'}>تم الإرسال</button></div>
+   ${ch.length?`<ul class="log" style="margin-top:12px">${ch.slice(0,30).map(l=>`<li>${esc(l.text)} <span class="note">— ${esc(nm(l.by))}، ${new Date(l.at).toLocaleString('ar-OM',{dateStyle:'short',timeStyle:'short'})}</span></li>`).join('')}</ul>`:''}</div>
+  <div class="card" style="margin-top:12px"><h3>تحديثات العملاء</h3><p class="note">${cs.length} عميل عنده سيارات قيد التنفيذ.</p><div class="row">${cs.map(cu=>`<a class="btn sm wa" href="${esc(wa(cu.phone,custMsg(cu)))}" target="_blank" rel="noopener">${esc(cu.name)}</a>`).join('')||'<span class="mute">لا يوجد.</span>'}</div></div>`}
+
+function vAdmin(){const ed=canEdit('admin')&&owner;const dis=ed?'':'disabled';
+  const mem=Object.entries(team.members||{});
+  return `<h1>الإدارة</h1><p class="sub">إعدادات الشركة، أفراد الفريق وصلاحية كل واحد في كل قسم.${owner?'':' (التعديل هنا للمالك فقط)'}</p>
+  <div class="card"><h3>إعدادات الشركة</h3><div class="fg">
+   <div><label for="s_company">اسم الشركة</label><input id="s_company" value="${esc(settings.company)}" ${dis}></div>
+   <div><label for="s_rate">سعر صرف الدولار (ر.ع لكل $)</label><input id="s_rate" type="number" step="0.001" value="${esc(settings.rate)}" ${dis}></div>
+   <div><label for="s_ownerPhone">رقم واتساب المالك</label><input id="s_ownerPhone" type="tel" value="${esc(settings.ownerPhone)}" ${dis}></div>
+   <div><label for="s_freq">تذكير الإشعارات</label><select id="s_freq" ${dis}>${[['instant','مع كل تغيير'],['daily','يومياً'],['weekly','أسبوعياً'],['off','متوقف']].map(([k,l])=>`<option value="${k}" ${settings.freq===k?'selected':''}>${l}</option>`).join('')}</select></div>
+   <div><label for="s_weekday">يوم الإرسال الأسبوعي</label><select id="s_weekday" ${dis}>${['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'].map((d,i)=>`<option value="${i}" ${+settings.weekday===i?'selected':''}>${d}</option>`).join('')}</select></div>
+   <div class="full"><label for="s_trackUrl">رابط التتبع في موقع الشركة (استخدم {vin} أو {lot})</label><input id="s_trackUrl" dir="ltr" placeholder="https://example.com/track?vin={vin}" value="${esc(settings.trackUrl)}" ${dis}></div>
+  </div>${ed?'<div class="row" style="margin-top:12px"><button class="pri" data-a="saveSettings">حفظ الإعدادات</button></div>':''}</div>
+  <div class="card" style="margin-top:12px"><h3>أفراد الفريق والصلاحيات</h3>
+   <p class="note">أضف إخوانك هنا بعد ما تشارك الصفحة معهم كـ«محرر» أو «مساهم» من زر المشاركة في Claude. «تعديل» يسمح بالإضافة والتعديل والحذف، «عرض» للقراءة فقط، «مخفي» يخفي القسم. أي شخص غير مضاف هنا يقدر يشوف فقط.</p>
+   ${ed?`<div class="toolbar"><input id="uq" placeholder="ابحث بالاسم لإضافة عضو…" aria-label="بحث عن عضو"><button data-a="usearch">بحث</button></div><div id="ures" class="row"></div>`:''}
+   ${mem.length?mem.map(([id,m])=>`<fieldset><legend>${esc(nm(id))}</legend><div class="mem">
+     <div><label for="mp_${esc(id)}">واتساب</label><input id="mp_${esc(id)}" data-mid="${esc(id)}" data-mk="phone" type="tel" value="${esc(m.phone||'')}" ${dis}></div>
+     ${PERM_SECS.map(([s,l])=>`<div><label for="pp_${esc(id)}_${s}">${l}</label><select id="pp_${esc(id)}_${s}" data-mid="${esc(id)}" data-ms="${s}" ${dis}>${[['edit','تعديل'],['view','عرض'],['none','مخفي']].map(([k,t])=>`<option value="${k}" ${(m.perms?.[s]||(s==='admin'?'none':'view'))===k?'selected':''}>${t}</option>`).join('')}</select></div>`).join('')}
+    </div>${ed?`<div class="row" style="margin-top:10px"><button class="sm" data-a="saveMember" data-id="${esc(id)}">حفظ</button><button class="sm" data-a="rmMember" data-id="${esc(id)}">إزالة</button></div>`:''}</fieldset>`).join(''):'<p class="mute">لم تتم إضافة أحد بعد.</p>'}
+  </div>
+  <div class="card" style="margin-top:12px"><h3>البيانات</h3><p class="note">كل البيانات محفوظة في قاعدة بيانات هذه الصفحة على Claude، ويشوفها كل من تشاركه الصفحة. ${list('cars').length} سيارة، ${list('customers').length} عميل، ${list('investors').length} مستثمر، ${list('transactions').length} حركة مالية.</p>
+   <div class="row"><button data-a="copyData">نسخ نسخة احتياطية (JSON)</button>${owner&&COLS.some(c=>list(c).some(o=>o.sample))?'<button data-a="clearSample">حذف بيانات المثال</button>':''}</div></div>`}
+
+const empty=t=>`<div class="empty">${t}</div>`;
+const VIEWS={dash:vDash,cars:vCars,shipping:vShipping,repairs:vRepairs,customers:vCustomers,investors:vInvestors,finance:vFinance,notify:vNotify,admin:vAdmin};
+function render(){nav();if(!canSee(view))view='dash';const a=document.activeElement?.id;const pos=a&&document.activeElement.selectionStart;
+  $('view').innerHTML=VIEWS[view]();
+  if(a&&(a==='q'||a==='uq')&&$(a)){$(a).focus();try{$(a).setSelectionRange(pos,pos)}catch(e){}}
+  hot();}
+
+/* ---------- forms ---------- */
+function fieldHTML(col,f,o,ro){const v=o?.[f.k]??(f.k==='status'&&col==='cars'?STATUS[0]:f.t==='date'&&!o?today():f.k==='destPort'?'صحار':'');const id='f_'+f.k;const d=ro?'disabled':'';
+  let inp;if(f.t==='select')inp=`<select id="${id}" ${d}><option value=""></option>${f.o.map(x=>`<option ${x===v?'selected':''}>${esc(x)}</option>`).join('')}</select>`;
+  else if(f.t==='ref')inp=`<select id="${id}" ${d}><option value="">—</option>${list(f.r).sort((a,b)=>label(f.r,a).localeCompare(label(f.r,b),'ar')).map(x=>`<option value="${esc(x.id)}" ${x.id===v?'selected':''}>${esc(label(f.r,x))}</option>`).join('')}</select>`;
+  else if(f.t==='textarea')inp=`<textarea id="${id}" ${d}>${esc(v)}</textarea>`;
+  else inp=`<input id="${id}" type="${f.t==='number'?'number':f.t==='date'?'date':f.t==='tel'?'tel':'text'}" ${f.t==='number'?'step="any" inputmode="decimal"':''} value="${esc(v)}" ${d} ${['vin','lot','container','booking','bl','phone'].includes(f.k)?'dir="ltr"':''}>`;
+  return `<div class="${f.t==='textarea'?'full':''}"><label for="${id}">${f.l}</label>${inp}</div>`}
+const fSec=(col,f)=>f.s||SEC_OF[col];
+function openForm(col,id,focusG,vals){const o=id?D[col].get(id):null;const isNew=!o;
+  const ok=f=>canEdit(fSec(col,f))&&(!isNew||canEdit(SEC_OF[col]));
+  const groups={};F[col].forEach(f=>(groups[f.g||'']??=[]).push(f));
+  const anyEdit=F[col].some(ok);
+  let extra='';if(o&&col==='cars'){const p=carProfit(o);extra=`<div class="grid" style="margin-bottom:14px">${kpi('التكلفة الكاملة',omr(carCost(o)),'تصليح '+omr(repairsOf(o.id).reduce((a,r)=>a+repairCost(r),0)))}${kpi('الربح',p===null?'—':omr(p))}</div>`}
+  $('modal').innerHTML=`<div class="ov" data-a="bg"><div class="md" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="row"><h2 id="mt">${isNew?'إضافة '+NAMES[col]:esc(label(col,o))}</h2><span class="sp"></span><button class="sm" data-a="close" aria-label="إغلاق">✕</button></div>${extra}
+   <form id="frm">${Object.entries(groups).map(([g,fs])=>{const inner=`<div class="fg">${fs.map(f=>fieldHTML(col,f,o,!ok(f))).join('')}</div>`;return g?`<fieldset data-g="${esc(g)}"><legend>${g}</legend>${inner}</fieldset>`:inner}).join('')}
+   ${o?.updatedAt?`<p class="note">آخر تعديل: ${esc(nm(o.updatedBy))}، ${new Date(o.updatedAt).toLocaleString('ar-OM',{dateStyle:'medium',timeStyle:'short'})}</p>`:''}
+   <div class="row">${anyEdit?'<button class="pri" type="submit">حفظ</button>':''}<button type="button" data-a="close">إغلاق</button><span class="sp"></span>${o&&canEdit(SEC_OF[col])?`<button type="button" data-a="del" data-c="${col}" data-id="${esc(id)}">حذف</button>`:''}</div></form></div></div>`;
+  modal={kind:'form',col,id};
+  if(vals)Object.entries(vals).forEach(([k,v])=>{const e=$('f_'+k);if(e&&!e.disabled)e.value=v});
+  $('frm').onsubmit=e=>{e.preventDefault();saveForm(col,id)};
+  const fg=focusG&&document.querySelector(`fieldset[data-g="${focusG}"]`);(fg||$('frm')).querySelector('input:not(:disabled),select:not(:disabled)')?.focus();
+  if(fg)fg.scrollIntoView({block:'start'});hot()}
+function readForm(col){const v={};F[col].forEach(f=>{const e=$('f_'+f.k);if(e&&!e.disabled)v[f.k]=f.t==='number'?(e.value===''?'':num(e.value)):e.value.trim()});return v}
+function closeModal(){$('modal').innerHTML='';modal=null;hot()}
+
+/* ---------- writes ---------- */
+async function put(path,obj){if(local){return}await db.doc(path).set(obj)}
+async function addLog(text,sec){const e={at:Date.now(),by:me||'local',text,sec};if(local){logs.unshift(e);return}try{await db.collection('log').add(e)}catch(e){}}
+async function saveForm(col,id){const v=readForm(col);
+  if(col==='cars'&&!v.lot&&!v.vin&&!id){toast('أدخل رقم اللوت أو الشاصي');return}
+  if((col==='customers'||col==='investors')&&!v.name&&!id){toast('أدخل الاسم');return}
+  const old=id?D[col].get(id):null;const nid=id||uid();
+  const obj={...(old||{}),...v,id:nid,updatedAt:Date.now(),updatedBy:me||''};if(!old){obj.createdAt=Date.now();obj.createdBy=me||''}delete obj.sample;
+  try{D[col].set(nid,obj);await put(col+'/'+nid,obj);
+    let what=old?'عدّل':'أضاف';let extra='';if(col==='cars'&&old&&old.status!==obj.status)extra=` (الحالة: ${obj.status})`;
+    addLog(`${what} ${NAMES[col]}: ${label(col,obj)}${extra}`,SEC_OF[col]);closeModal();toast('تم الحفظ');render()}
+  catch(e){if(old)D[col].set(id,old);else D[col].delete(nid);toast(e?.code==='invalid_argument'?'ما عندك صلاحية الحفظ':'تعذر الحفظ، حاول مرة ثانية');render()}}
+function confirmBox(msg,yes){$('modal').innerHTML=`<div class="ov"><div class="md" role="alertdialog" aria-modal="true" style="max-width:440px"><h2>${msg}</h2><div class="row"><button class="pri" id="cy">نعم، احذف</button><button data-a="close">إلغاء</button></div></div></div>`;modal={kind:'confirm'};$('cy').onclick=yes;$('cy').focus()}
+async function del(col,id){const o=D[col].get(id);confirmBox('حذف '+esc(label(col,o))+'؟',async()=>{try{D[col].delete(id);if(!local)await db.doc(col+'/'+id).delete();addLog(`حذف ${NAMES[col]}: ${label(col,o)}`,SEC_OF[col]);closeModal();toast('تم الحذف');render()}catch(e){D[col].set(id,o);toast('تعذر الحذف');closeModal();render()}})}
+
+/* ---------- import ---------- */
+function openImport(){$('modal').innerHTML=`<div class="ov" data-a="bg"><div class="md" role="dialog" aria-modal="true"><div class="row"><h2>استيراد سيارات من المزاد</h2><span class="sp"></span><button class="sm" data-a="close" aria-label="إغلاق">✕</button></div>
+  <p class="note">انسخ من صفحة «سياراتي / Won Vehicles» في Copart أو IAAI أو من ملف Excel، والصق هنا. كل سطر سيارة، والأعمدة بهذا الترتيب مفصولة بفاصلة أو Tab:<br><b dir="ltr">رقم اللوت, الشاصي VIN, السنة, الشركة, الموديل, السعر $</b></p>
+  <div class="row" style="margin-bottom:10px"><a class="btn sm" href="https://www.copart.com/" target="_blank" rel="noopener">فتح Copart</a><a class="btn sm" href="https://www.iaai.com/" target="_blank" rel="noopener">فتح IAAI</a></div>
+  <div class="fg"><div><label for="imSrc">المصدر</label><select id="imSrc"><option>Copart</option><option>IAAI</option><option>موقعنا</option><option>أخرى</option></select></div></div>
+  <label for="imTxt" style="margin-top:10px">البيانات</label><textarea id="imTxt" dir="ltr" style="min-height:160px" placeholder="45123456, 1G1YY26W985123456, 2019, Chevrolet, Corvette, 18500"></textarea>
+  <div id="imPrev" class="note" style="margin:8px 0"></div><div class="row"><button class="pri" data-a="doImport">استيراد</button><button data-a="close">إلغاء</button></div></div></div>`;modal={kind:'import'};
+  $('imTxt').oninput=()=>{$('imPrev').textContent=parseImport().length+' سيارة جاهزة للاستيراد'};hot()}
+function parseImport(){return ($('imTxt')?.value||'').split(/\r?\n/).map(l=>l.split(/\t|,|;/).map(s=>s.trim())).filter(a=>a[0]||a[1]).map(([lot,vin,year,make,model,price])=>({lot,vin:(vin||'').toUpperCase(),year:num(year)||'',make:make||'',model:model||'',buyUSD:num((price||'').replace(/[$,]/g,''))||''}))}
+async function doImport(){const rows=parseImport();const src=$('imSrc').value;if(!rows.length){toast('لا توجد بيانات');return}
+  const exist=new Set(list('cars').map(c=>c.vin).filter(Boolean));let n=0;
+  for(const r of rows){if(r.vin&&exist.has(r.vin))continue;const id=uid();const o={...r,id,source:src,status:STATUS[0],buyDate:today(),createdAt:Date.now(),createdBy:me||'',updatedAt:Date.now(),updatedBy:me||''};
+    try{D.cars.set(id,o);await put('cars/'+id,o);n++}catch(e){D.cars.delete(id)}}
+  addLog(`استورد ${n} سيارة من ${src}`,'cars');closeModal();toast(`تم استيراد ${n} سيارة`+(rows.length>n?` (تم تجاهل ${rows.length-n} مكررة)`:''));render()}
+
+function openStmt(id){const i=D.investors.get(id);const s=invStats(id);
+  $('modal').innerHTML=`<div class="ov" data-a="bg"><div class="md" role="dialog" aria-modal="true"><div class="row"><h2>حركات ${esc(i.name)}</h2><span class="sp"></span><button class="sm" data-a="close" aria-label="إغلاق">✕</button></div>
+  ${s.moves.length?`<table class="stack"><thead><tr><th>التاريخ</th><th>النوع</th><th>المبلغ</th><th>ملاحظة</th><th></th></tr></thead><tbody>${s.moves.map(m=>`<tr><td class="num">${esc(m.date||'')}</td><td>${esc(m.kind||'')}</td><td class="num">${omr(m.amount)}</td><td>${esc(m.note||'')}</td><td>${actions('investments',m.id,'investors')}</td></tr>`).join('')}</tbody></table>`:empty('لا حركات.')}
+  <h3 style="margin-top:16px">السيارات الممولة</h3>${s.cars.map(c=>`<div class="brow" style="grid-template-columns:minmax(0,1fr) 9em"><span>${esc(carLabel(c))} — ${esc(c.status||'')}</span><span class="num">${omr(carCost(c))}</span></div>`).join('')||'<p class="mute">لا يوجد.</p>'}
+  <div class="row" style="margin-top:12px">${canEdit('investors')?`<button class="pri" data-a="addMove" data-id="${esc(id)}">+ حركة جديدة</button>`:''}<a class="btn wa" href="${esc(wa(i.phone,invMsg(i)))}" target="_blank" rel="noopener">إرسال كشف الحساب</a></div></div></div>`;modal={kind:'stmt',id};hot()}
+
+/* ---------- admin ---------- */
+async function saveSettings(){const s={...settings};['company','ownerPhone','freq','weekday','trackUrl'].forEach(k=>s[k]=$('s_'+k).value.trim());s.rate=num($('s_rate').value)||0.385;
+  if(s.trackUrl&&!safeUrl(s.trackUrl)){toast('الرابط لازم يبدأ بـ https://');return}
+  try{if(!local)await db.doc('config/settings').set(s);settings=s;addLog('عدّل إعدادات الشركة','admin');toast('تم حفظ الإعدادات');render()}catch(e){toast('تعذر الحفظ')}}
+async function saveTeam(t,msg){try{if(!local)await db.doc('config/team').set(t);team=t;toast(msg);render()}catch(e){toast('تعذر الحفظ')}}
+function memberFromForm(id){const m={...(team.members[id]||{}),perms:{...(team.members[id]?.perms||{})}};document.querySelectorAll(`[data-mid="${CSS.escape(id)}"]`).forEach(e=>{if(e.dataset.mk)m[e.dataset.mk]=e.value.trim();if(e.dataset.ms)m.perms[e.dataset.ms]=e.value});return m}
+async function usearch(){const q=$('uq').value.trim();const r=$('ures');if(!user?.search){r.textContent='البحث غير متاح هنا.';return}
+  r.textContent='جارٍ البحث…';try{const hits=await user.search(q);r.innerHTML='';(hits||[]).filter(h=>h.id!==me&&!team.members[h.id]).slice(0,8).forEach(h=>{names[h.id]=h.name||names[h.id];const b=document.createElement('button');b.className='sm';b.textContent='+ '+(h.name||'عضو');b.onclick=()=>{const t={members:{...team.members,[h.id]:{phone:'',perms:{}}}};saveTeam(t,'تمت الإضافة')};r.append(b)});if(!r.children.length)r.textContent='لا نتائج. تأكد إنك شاركت الصفحة معه أولاً.'}catch(e){r.textContent='تعذر البحث.'}}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;const a=t.dataset.a;
+  if(a==='bg'&&e.target!==t)return;
+  ({go:()=>location.hash=t.dataset.v,pipe:()=>{filters={q:'',st:t.dataset.s};if(view!=='cars'){view='cars';history.replaceState(null,'','#cars')}render()},
+    add:()=>openForm(t.dataset.c),edit:()=>openForm(t.dataset.c,t.dataset.id,t.dataset.g),del:()=>del(t.dataset.c,t.dataset.id),
+    close:closeModal,bg:closeModal,import:openImport,doImport,stmt:()=>openStmt(t.dataset.id),
+    addMove:()=>{openForm('investments');$('f_investorId').value=t.dataset.id},
+    sent:async()=>{const m={...notifyMeta,lastSent:Date.now()};try{if(!local)await db.doc('meta/notify').set(m);notifyMeta=m;toast('تم تسجيل الإرسال');render()}catch(e){toast('تعذر الحفظ')}},
+    saveSettings,usearch,saveMember:()=>{const id=t.dataset.id;saveTeam({members:{...team.members,[id]:memberFromForm(id)}},'تم حفظ الصلاحيات')},
+    rmMember:()=>{const m={...team.members};delete m[t.dataset.id];saveTeam({members:m},'تمت الإزالة')},
+    copyData:async()=>{const o={settings};COLS.forEach(c=>o[c]=list(c));try{await navigator.clipboard.writeText(JSON.stringify(o,null,1));toast('تم النسخ')}catch(e){toast('تعذر النسخ')}},
+    clearSample:()=>confirmBox('حذف كل بيانات المثال؟',async()=>{for(const c of COLS)for(const o of list(c))if(o.sample){D[c].delete(o.id);if(!local)try{await db.doc(c+'/'+o.id).delete()}catch(e){}}addLog('حذف بيانات المثال','admin');closeModal();toast('تم الحذف');render()})
+  })[a]?.()});
+document.addEventListener('input',e=>{if(e.target.id==='q'){filters.q=e.target.value;render()}if(e.target.id==='st'){filters.st=e.target.value;render()}});
+document.addEventListener('change',e=>{if(e.target.id==='st'){filters.st=e.target.value;render()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal)closeModal();if(e.key==='Enter'&&e.target.id==='uq')usearch()});
+
+/* ---------- hot reload state ---------- */
+function hot(){window.claude?.hot?.snapshot?.(()=>({view,filters,modal:modal?.kind==='form'?{...modal,vals:readForm(modal.col)}:null}))}
+
+/* ---------- data ---------- */
+let restore=null;
+function boot(d){restore=d?.modal||null;if(d?.filters)filters=d.filters;render();start()}
+async function start(){
+  const cl=window.claude;db=cl?.use?await cl.use('db'):null;user=cl?.use?await cl.use('user'):null;
+  if(!db){local=true;$('sync').textContent='وضع تجربة — البيانات لا تُحفظ';$('sync').className='chip warn';render();return}
+  try{me=await user?.id?.();owner=(await user?.isOwner?.())??false;const w=await user?.can?.('data.write');canWrite=w!==false}catch(e){}
+  $('who').textContent=owner?'المالك':'عضو';
+  let pending=COLS.length+4,fresh=false;const timer=setTimeout(()=>{if(!fresh){$('sync').textContent='تعذر الوصول للبيانات بعد';$('sync').className='chip warn'}},10000);
+  const done=snap=>{if(!snap.metadata.fromCache&&!fresh){fresh=true;clearTimeout(timer);$('sync').textContent='متصل · محفوظ على Claude';$('sync').className='chip'}};
+  let rt=0;const later=()=>{clearTimeout(rt);rt=setTimeout(()=>{if(!modal||modal.kind!=='form')render();else nav();resolveNames()},80)};
+  const fail=e=>{clearTimeout(timer);$('sync').textContent='انقطع الاتصال بالبيانات';$('sync').className='chip warn'};
+  COLS.forEach(c=>db.collection(c).onSnapshot(s=>{D[c]=new Map(s.docs.map(x=>[x.id,{...x.data(),id:x.id}]));done(s);later()},fail));
+  db.doc('config/settings').onSnapshot(s=>{if(s.exists)settings={...settings,...s.data()};done(s);later()},fail);
+  db.doc('config/team').onSnapshot(s=>{team=s.exists?{members:{},...s.data()}:{members:{}};done(s);later()},fail);
+  db.doc('meta/notify').onSnapshot(s=>{if(s.exists)notifyMeta={...notifyMeta,...s.data()};later()},fail);
+  db.collection('log').orderBy('at','desc').limit(300).onSnapshot(s=>{logs=s.docs.map(x=>({...x.data(),id:x.id}));done(s);later();
+    if(owner&&!s.metadata.fromCache&&s.size>=300){s.docs.slice(250).forEach(x=>db.doc('log/'+x.id).delete().catch(()=>{}))}},fail);
+  setTimeout(()=>{if(restore?.col){openForm(restore.col,restore.id,null,restore.vals);restore=null}},1200);
+}
+async function resolveNames(){if(!user?.profiles)return;const ids=new Set([...logs.map(l=>l.by),...Object.keys(team.members||{}),...COLS.flatMap(c=>list(c).map(o=>o.updatedBy))].filter(i=>i&&!names[i]));
+  if(!ids.size)return;try{const ps=await user.profiles([...ids]);let ch=false;for(const id of ids){const n=ps?.[id]?.name;if(n){names[id]=n;ch=true}}if(ch&&(!modal||modal.kind!=='form'))render()}catch(e){}}
+
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
